@@ -364,7 +364,7 @@ details p { color: var(--muted); margin: .6rem 0 0; }
 .end-note { margin: 1.25rem 0 0; color: rgb(255 255 255 / .75); }
 .end :focus-visible { outline-color: #fff; }
 /* result cards fanned out like a hand of cards; they spread a little on hover */
-.end-stack { position: relative; display: block; min-height: 15rem; margin-inline-end: calc(-1 * (100vw - 100%) / 4); color: #16201c; text-decoration: none; }
+.end-stack { position: relative; display: block; min-height: 15rem; color: #16201c; text-decoration: none; }
 .end-stack .card {
   position: absolute; inset-inline-end: 0; display: flex; align-items: center; gap: .9rem;
   inline-size: min(100%, 23rem); padding: .9rem 1.1rem; border-radius: 14px; background: #fff;
@@ -384,7 +384,7 @@ details p { color: var(--muted); margin: .6rem 0 0; }
 .pill { justify-self: start; font-style: normal; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: .05rem .5rem; border-radius: 999px; margin: .15rem 0; }
 .pill.ok { background: #e3f3ed; color: #0b6e55; }
 .pill.bad { background: #fdecea; color: #b42318; }
-@media (max-width: 860px) { .end-inner { grid-template-columns: 1fr; } .end-stack { margin-inline-end: 0; } }
+@media (max-width: 860px) { .end-inner { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .end-stack .card, .end-btn .icon { transition: none; } }
 
 /* footer */
