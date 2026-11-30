@@ -351,6 +351,8 @@ SITE_URL=http://localhost:8080/ ./scripts/build-site.sh
 python3 -m http.server -d _site 8080
 ```
 
+The 1200×630 social previews in `site/og` are drawn from a built site with `node scripts/og.cjs _site` (needs Playwright); run it again after adding or renaming pages and commit the images.
+
 EmailFilter follows [semantic versioning](https://semver.org). `VERSION` holds the next release.
 
 ## FAQ

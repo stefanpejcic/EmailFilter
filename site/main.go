@@ -98,6 +98,9 @@ func build(src, repo, out, siteURL string) error {
 	if err := copyDir(filepath.Join(src, "static"), out); err != nil {
 		return err
 	}
+	if err := copyDir(filepath.Join(src, "og"), filepath.Join(out, "og")); err != nil {
+		return err
+	}
 	problems := s.check()
 	if len(problems) > 0 {
 		return fmt.Errorf("%d problems:\n%s", len(problems), strings.Join(problems, "\n"))
@@ -316,6 +319,7 @@ func (s *site) render(p string, m meta, content, head string) error {
 		"{{title}}", html.EscapeString(title),
 		"{{description}}", html.EscapeString(m.Description),
 		"{{canonical}}", s.abs(p),
+		"{{og}}", s.abs(s.ogFor(p)),
 		"{{head}}", head,
 		"{{content}}", content,
 	).Replace(layout)
@@ -329,6 +333,20 @@ func (s *site) render(p string, m meta, content, head string) error {
 		return err
 	}
 	return os.WriteFile(file, []byte(page), 0o600)
+}
+
+var listPage = regexp.MustCompile(`-page-\d+$`)
+
+// ogFor is the social image of a page: its own from site/og, the image of
+// its domain list for the pages of a list, or the main image.
+func (s *site) ogFor(p string) string {
+	name := listPage.ReplaceAllString(strings.ReplaceAll(strings.Trim(p, "/"), "/", "-"), "")
+	if name != "" {
+		if _, err := os.Stat(filepath.Join(s.src, "og", name+".png")); err == nil {
+			return "/og/" + name + ".png"
+		}
+	}
+	return "/og/og.png"
 }
 
 var rootLink = regexp.MustCompile(`(\s(?:href|src|action|content)=")/([^/"])`)
@@ -414,9 +432,20 @@ func plainText(h string) string {
 var faqRe = regexp.MustCompile(`(?s)<details>\s*<summary>(.*?)</summary>(.*?)</details>`)
 
 func (s *site) structured(m meta, p, content string) string {
+	author := map[string]any{"@type": "Person", "name": "Stefan Pejcic", "url": "https://github.com/stefanpejcic"}
 	graph := []any{map[string]any{
 		"@type": "WebSite", "@id": s.abs("/") + "#site", "url": s.abs("/"), "name": "EmailFilter",
+		"description": "Self-hosted, open-source email validation API and disposable email checker.",
+		"inLanguage":  "en", "publisher": author,
 	}}
+	if strings.HasPrefix(p, "/docs/") && m.Title != "" {
+		graph = append(graph, map[string]any{
+			"@type": "TechArticle", "headline": m.Title, "description": m.Description,
+			"url": s.abs(p), "image": s.abs(s.ogFor(p)), "inLanguage": "en",
+			"author": author, "publisher": author, "isPartOf": map[string]any{"@id": s.abs("/") + "#site"},
+			"about": map[string]any{"@type": "SoftwareApplication", "name": "EmailFilter"},
+		})
+	}
 	if p == "/" {
 		graph = append(graph, map[string]any{
 			"@type":                  "SoftwareApplication",
@@ -435,7 +464,11 @@ func (s *site) structured(m meta, p, content string) string {
 			"installUrl":             s.abs("/docs/installation/"),
 			"codeRepository":         github,
 			"programmingLanguage":    "Go",
-			"featureList":            "Disposable email detection, MX lookup, SMTP mailbox check, catch-all detection, domain age (RDAP and WHOIS), spam keywords, whitelist and blacklist, reputation, Postfix policy service",
+			"featureList":            "Disposable email detection, MX lookup, SMTP mailbox check, catch-all detection, domain age (RDAP and WHOIS), spam keywords, whitelist and blacklist, reputation, Postfix policy service, bulk list check in the browser",
+			"screenshot":             s.abs("/og/og.png"),
+			"image":                  s.abs("/og/og.png"),
+			"author":                 author,
+			"keywords":               "email validation, email verification, disposable email detection, email checker, self-hosted, open source, SMTP check, MX lookup, Postfix",
 		})
 	} else if m.Title != "" {
 		items := []any{map[string]any{"@type": "ListItem", "position": 1, "name": "EmailFilter", "item": s.abs("/")}}
@@ -967,6 +1000,13 @@ func (s *site) check() []string {
 		rel, _ := filepath.Rel(s.out, f)
 		note := func(format string, a ...any) {
 			problems = append(problems, "/"+filepath.ToSlash(rel)+": "+fmt.Sprintf(format, a...))
+		}
+		if og := regexp.MustCompile(`<meta property="og:image" content="([^"]+)"`).FindStringSubmatch(page); og == nil {
+			note("no og:image")
+		} else if rel, ok := strings.CutPrefix(og[1], s.origin+s.base); !ok {
+			note("og:image outside the site: %s", og[1])
+		} else if _, err := os.Stat(filepath.Join(s.out, filepath.FromSlash(rel))); err != nil {
+			note("og:image points nowhere: %s", og[1])
 		}
 		if m := placeholder.FindString(page); m != "" {
 			note("placeholder left: %s", m)

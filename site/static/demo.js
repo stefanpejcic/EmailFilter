@@ -63,7 +63,6 @@
     }
     button.disabled = false;
     button.textContent = 'Check';
-    $('#playground').hidden = false;
     renderWeights();
     renderLists();
     if (input.value.trim()) check(input.value);

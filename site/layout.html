@@ -10,7 +10,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" title="EmailFilter releases" href="https://github.com/stefanpejcic/EmailFilter/releases.atom">
   <link rel="alternate" type="text/plain" title="EmailFilter for AI tools" href="/llms.txt">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1513" media="(prefers-color-scheme: dark)">
   <meta property="og:site_name" content="EmailFilter">
@@ -18,7 +18,16 @@
   <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{description}}">
   <meta property="og:url" content="{{canonical}}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{{og}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{title}}">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{title}}">
+  <meta name="twitter:description" content="{{description}}">
+  <meta name="twitter:image" content="{{og}}">
+  <meta name="author" content="Stefan Pejcic">
   {{head}}
   <script>
     // same choice and storage as the theme switch, applied before first paint

@@ -37,14 +37,14 @@
       </div>
     </section>
 
-    <section class="section" id="playground" hidden>
+    <section class="section" id="playground">
       <div class="wrap">
         <h2>Change the rules</h2>
         <p class="section-lede">These settings live in this tab only. On your own server they are the <code>/scores</code>, <code>/whitelist</code> and <code>/blacklist</code> endpoints, and they apply immediately.</p>
         <div class="grid-2">
           <div class="card">
             <h3>Score weights</h3>
-            <form id="weights" class="weights"></form>
+            <form id="weights" class="weights"><label for="w-base">base</label><input id="w-base" name="base" type="number" step="1" value="50" disabled><label for="w-blacklisted">blacklisted</label><input id="w-blacklisted" name="blacklisted" type="number" step="1" value="-40" disabled><label for="w-disposable">disposable</label><input id="w-disposable" name="disposable" type="number" step="1" value="-60" disabled><label for="w-gibberish">gibberish</label><input id="w-gibberish" name="gibberish" type="number" step="1" value="-5" disabled><label for="w-mx_exists">mx_exists</label><input id="w-mx_exists" name="mx_exists" type="number" step="1" value="20" disabled><label for="w-new_domain">new_domain</label><input id="w-new_domain" name="new_domain" type="number" step="1" value="-10" disabled><label for="w-reputation">reputation</label><input id="w-reputation" name="reputation" type="number" step="1" value="-50" disabled><label for="w-smtp_valid">smtp_valid</label><input id="w-smtp_valid" name="smtp_valid" type="number" step="1" value="20" disabled><label for="w-spam_keywords">spam_keywords</label><input id="w-spam_keywords" name="spam_keywords" type="number" step="1" value="-20" disabled><label for="w-whitelisted">whitelisted</label><input id="w-whitelisted" name="whitelisted" type="number" step="1" value="10" disabled></form>
             <div class="row-actions">
               <button type="button" class="btn btn-ghost" id="weights-reset">Restore defaults</button>
             </div>
@@ -57,7 +57,7 @@
               <button type="submit" class="btn btn-ghost" value="whitelist">Whitelist</button>
               <button type="submit" class="btn btn-ghost" value="blacklist">Blacklist</button>
             </form>
-            <ul id="list-items" class="list-items"></ul>
+            <ul id="list-items" class="list-items"><li class="muted">Loading the lists…</li></ul>
             <p class="muted small">Entries also match subdomains: blacklisting <code>example.com</code> covers <code>mail.example.com</code>.</p>
           </div>
         </div>

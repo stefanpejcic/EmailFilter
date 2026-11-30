@@ -706,7 +706,7 @@ ol.steps strong { color: var(--text); }
 /* home: feature cards with a small piece of interface each, as on golubmail.com */
 .b-section { padding-block: 6rem; }
 .b-section h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.035em; max-inline-size: 22ch; }
-.b-sub { color: var(--muted); font-size: 1.1rem; max-inline-size: 52rem; margin: 0 0 3rem; }
+.b-sub { color: var(--muted); font-size: 1.1rem; margin: 0 0 3rem; }
 .b-mark { --c: #00add8; background: linear-gradient(var(--c), var(--c)) 0 100% / 100% .12em no-repeat; padding-bottom: .04em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .b-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .b-card { --c: #00add8; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
@@ -743,3 +743,6 @@ a.b-card { color: inherit; text-decoration: none; }
 @media (max-width: 1000px) { .b-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .b-cards { grid-template-columns: 1fr; } .b-section { padding-block: 4rem; } }
 @media (prefers-reduced-motion: reduce) { .b-card, .b-card::after { transition: none; } }
+
+/* the list box keeps its height while the lists load, so nothing below it jumps */
+.list-items { min-block-size: 6rem; }
