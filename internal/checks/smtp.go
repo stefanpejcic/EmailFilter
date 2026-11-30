@@ -17,8 +17,11 @@ import (
 )
 
 const (
-	smtpTTL      = time.Hour
-	maxSMTPHosts = 2
+	smtpTTL = time.Hour
+	// a server that gave no answer (timeout, greylisting, a block of our
+	// IP) is not asked again for a while, so it cannot slow every check
+	smtpUnknownTTL = 10 * time.Minute
+	maxSMTPHosts   = 2
 )
 
 // SMTP asks the domain's mail servers, in order, whether they accept mail
@@ -42,6 +45,10 @@ func (c *Checker) SMTP(ctx context.Context, hosts []string, addr string) filter.
 			c.smtp.Set(addr, r, smtpTTL)
 			return r
 		}
+	}
+	// no definite answer; remember that unless the caller gave up
+	if !errors.Is(ctx.Err(), context.Canceled) {
+		c.smtp.Set(addr, filter.SMTPResult{}, smtpUnknownTTL)
 	}
 	return filter.SMTPResult{}
 }

@@ -13,6 +13,7 @@ import (
 	"net/netip"
 	"net/textproto"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -123,6 +124,36 @@ func TestSMTP(t *testing.T) {
 	}
 	if r := c.SMTP(ctx, hosts, "blocked@example.test"); r.Checked {
 		t.Errorf("a policy block was taken as an answer: %+v", r)
+	}
+}
+
+// A server that never answers is asked once, not on every check.
+func TestSMTPRemembersNoAnswer(t *testing.T) {
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ln.Close()
+	var conns atomic.Int32
+	go func() {
+		for {
+			conn, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			conns.Add(1)
+			defer conn.Close() // silent: no greeting
+		}
+	}()
+	_, port, _ := net.SplitHostPort(ln.Addr().String())
+	c := New(Config{AllowPrivate: true, SMTPPort: port, SMTPTimeout: 200 * time.Millisecond})
+	for range 3 {
+		if r := c.SMTP(context.Background(), []string{"127.0.0.1"}, "a@silent.test"); r.Checked {
+			t.Fatalf("a silent server gave an answer: %+v", r)
+		}
+	}
+	if n := conns.Load(); n != 1 {
+		t.Fatalf("the silent server was asked %d times", n)
 	}
 }
 
