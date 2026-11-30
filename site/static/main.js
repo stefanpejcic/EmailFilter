@@ -35,6 +35,22 @@ const base = root.dataset.base || '/';
   }
 }
 
+// copy buttons next to code: data-copy names the id of the <pre> to copy
+for (const btn of document.querySelectorAll('[data-copy]')) {
+  btn.addEventListener('click', async () => {
+    const pre = document.getElementById(btn.dataset.copy);
+    if (!pre) return;
+    try {
+      await navigator.clipboard.writeText(pre.textContent.trim());
+      btn.textContent = 'Copied';
+    } catch {
+      btn.textContent = 'Press Ctrl+C';
+      getSelection().selectAllChildren(pre);
+    }
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+  });
+}
+
 // docs search: loads docs/search.json the first time someone types
 for (const box of document.querySelectorAll('[data-docs-search]')) {
   const input = box.querySelector('input');

@@ -41,6 +41,8 @@ jobs:
       - run: ./scripts/build-site.sh _site
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://stefanpejcic.github.io/EmailFilter/' }}
+          # read the star count for the download page without the anonymous rate limit
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

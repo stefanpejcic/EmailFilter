@@ -84,6 +84,8 @@
   function rows(r, w) {
     const tld = r.domain.slice(r.domain.lastIndexOf('.') + 1);
     const pts = (on, key) => (on ? w[key] : 0);
+    const skipped = new Set(r.skipped || []);
+    const notNeeded = 'Not needed: the address is rejected whatever this check says';
     return [
       { state: 'good', name: 'Valid syntax', detail: r.email, points: null },
       r.disposable
@@ -91,11 +93,15 @@
         : { state: 'good', name: 'Not a disposable domain', detail: 'Not on the list of disposable email providers', points: 0 },
       r.whitelisted && { state: 'good', name: 'Whitelisted', detail: 'You whitelisted this domain', points: w.whitelisted },
       r.blacklisted && { state: 'bad', name: 'Blacklisted', detail: 'You blacklisted this domain', points: w.blacklisted },
-      r.mx_exists
+      skipped.has('mx')
+        ? { state: 'off', name: 'Mail servers not checked', detail: notNeeded, points: null }
+        : r.mx_exists
         ? { state: 'good', name: 'Has mail servers', detail: r.mx_records.slice(0, 3).join(', ') + (r.mx_records.length > 3 ? ` and ${r.mx_records.length - 3} more` : ''), points: w.mx_exists }
         : { state: 'bad', name: 'No mail servers', detail: 'The domain cannot receive email (no MX records)', points: 0 },
       { state: 'off', name: 'Mailbox exists (SMTP)', detail: 'Needs a server: browsers cannot open SMTP connections. Self-host for this check.', points: null },
-      r.domain_age_in_days == null
+      skipped.has('domain_age')
+        ? { state: 'off', name: 'Domain age not checked', detail: notNeeded, points: null }
+        : r.domain_age_in_days == null
         ? { state: 'off', name: 'Domain age unknown', detail: `The .${tld} registry has no RDAP the browser can reach; a server also asks WHOIS`, points: 0 }
         : r.new_domain
           ? { state: 'bad', name: 'Newly registered domain', detail: `Registered ${age(r.domain_age_in_days)} ago`, points: w.new_domain }

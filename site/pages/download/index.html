@@ -6,27 +6,45 @@
       </div>
     </header>
 
+    <section class="b-stats" aria-label="At a glance">
+      <div class="wrap b-stats-grid">
+        <div class="b-stat"><strong>4.9 MB</strong><span>image download</span></div>
+        <a class="b-stat" href="https://github.com/stefanpejcic/EmailFilter/pkgs/container/emailfilter"><strong><img src="/logos/docker.svg" alt="">ghcr.io</strong><span>image for amd64 and arm64</span></a>
+        <a class="b-stat" href="https://github.com/stefanpejcic/EmailFilter"><strong><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.3 18.3 4.6 18.3 4.6c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>{{stars}}</strong><span>source code on GitHub</span></a>
+        <a class="b-stat" href="https://github.com/stefanpejcic/EmailFilter/actions/workflows/ci.yml"><strong>0</strong><span>vulnerabilities in the Trivy scan</span></a>
+      </div>
+    </section>
+
     <section class="section">
       <div class="wrap grid-2">
         <div>
           <h2>Docker Compose</h2>
           <p>The repository has a ready <code>docker-compose.yml</code> and <code>.env</code>, the lists, and the default scores.</p>
-<pre><code>git clone https://github.com/stefanpejcic/EmailFilter emailfilter
+          <div class="code">
+            <div class="code-bar"><span>Terminal</span><button class="btn btn-ghost btn-small" type="button" data-copy="compose">Copy</button></div>
+<pre id="compose"><code>git clone https://github.com/stefanpejcic/EmailFilter emailfilter
 cd emailfilter
 docker compose up -d</code></pre>
+          </div>
           <p>EmailFilter now answers on <code>http://localhost:8000</code>, from this machine only. Set an API key before you open it to other machines:</p>
-<pre><code>echo "EMAILFILTER_API_KEY=$(openssl rand -hex 32)" >> .env
+          <div class="code">
+            <div class="code-bar"><span>Terminal</span><button class="btn btn-ghost btn-small" type="button" data-copy="apikey">Copy</button></div>
+<pre id="apikey"><code>echo "EMAILFILTER_API_KEY=$(openssl rand -hex 32)" >> .env
 docker compose up -d</code></pre>
+          </div>
           <p><a href="/docs/installation/">Full installation guide</a></p>
         </div>
         <div>
           <h2>docker run</h2>
           <p>Without the repository, the image brings its own copy of the lists:</p>
-<pre><code>docker run -d --name emailfilter \
+          <div class="code">
+            <div class="code-bar"><span>docker run</span><button class="btn btn-ghost btn-small" type="button" data-copy="run">Copy</button></div>
+<pre id="run"><code>docker run -d --name emailfilter \
   -p 127.0.0.1:8000:8000 \
   -e EMAILFILTER_API_KEY="$(openssl rand -hex 32)" \
   -e EMAILFILTER_DISPOSABLE_URL=https://stefanpejcic.github.io/disposable-email-domains/domains.txt \
   ghcr.io/stefanpejcic/emailfilter:stable</code></pre>
+          </div>
           <p>Changes to the lists and reputation are lost with the container unless you mount <code>/app/lists</code>, <code>/app/config</code> and <code>/app/data</code>.</p>
         </div>
       </div>

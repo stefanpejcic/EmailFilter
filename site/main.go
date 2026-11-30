@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"html"
 	"io/fs"
+	"net/http"
 	"net/url"
 	"os"
 	"os/exec"
@@ -160,6 +161,10 @@ func (s *site) loadVars() error {
 		return err
 	}
 	disposable := countLines(filepath.Join(s.repo, "lists", "disposable_domains.txt"))
+	stars := "GitHub"
+	if n, ok := githubStars(); ok {
+		stars = "★ " + thousands(n)
+	}
 	s.vars = map[string]string{
 		"version":          version,
 		"date":             humanDate(date),
@@ -171,10 +176,37 @@ func (s *site) loadVars() error {
 		"news-all":         releasesHTML(rel),
 		"base":             s.base,
 		"github":           github,
+		"stars":            stars,
 	}
 	cta := regexp.MustCompile(`(?m)^<!--.*-->\n`).ReplaceAllString(s.read("cta.html"), "")
 	s.layout = strings.Replace(s.read("layout.html"), "{{cta}}", cta, 1)
 	return nil
+}
+
+// githubStars reads the star count once at build time, so visitors'
+// browsers never call GitHub. GITHUB_TOKEN avoids the anonymous rate limit.
+func githubStars() (int, bool) {
+	req, err := http.NewRequest(http.MethodGet, "https://api.github.com/repos/stefanpejcic/EmailFilter", nil)
+	if err != nil {
+		return 0, false
+	}
+	req.Header.Set("Accept", "application/vnd.github+json")
+	req.Header.Set("User-Agent", "emailfilter site build")
+	if t := os.Getenv("GITHUB_TOKEN"); t != "" {
+		req.Header.Set("Authorization", "Bearer "+t)
+	}
+	resp, err := (&http.Client{Timeout: 5 * time.Second}).Do(req)
+	if err != nil {
+		return 0, false
+	}
+	defer resp.Body.Close()
+	var repo struct {
+		Stars *int `json:"stargazers_count"`
+	}
+	if resp.StatusCode != http.StatusOK || json.NewDecoder(resp.Body).Decode(&repo) != nil || repo.Stars == nil {
+		return 0, false
+	}
+	return *repo.Stars, true
 }
 
 func readOr(path, def string) string {

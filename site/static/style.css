@@ -531,3 +531,60 @@ tbody tr:last-child td { border-bottom: 0; }
 .fcard-text p { margin: 0; color: var(--muted); font-size: .94rem; }
 @media (max-width: 1000px) { .fcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fcard, .fcard.s3 { grid-column: span 1; } }
 @media (max-width: 640px) { .fcards { grid-template-columns: 1fr; } }
+
+/* home: the check on the left, its result on the right, with room kept for it before the first check */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 2.5rem 3rem; align-items: start; }
+.hero-grid .lede { max-width: none; }
+.hero-grid .check { max-width: none; }
+.result-pane { position: relative; min-height: 30rem; }
+.result-pane .result { margin-top: 0; max-width: none; }
+.result-empty {
+  display: grid; justify-items: center; align-content: center; gap: 1rem;
+  min-height: 30rem; padding: 2rem 1.75rem; text-align: center;
+  border: 2px dashed var(--border); border-radius: 16px; color: var(--muted);
+}
+.result-pane:has(.result:not([hidden])) .result-empty { display: none; }
+.result-empty .score { --p: 0; }
+.result-empty .score span { color: var(--muted); }
+.result-empty p { margin: 0; max-width: 22rem; }
+.result-empty strong { display: block; color: var(--text); font-size: 1.05rem; margin-bottom: .25rem; }
+.result-empty ul { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .55rem; justify-items: start; }
+.result-empty li { display: flex; align-items: center; gap: .6rem; }
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .result-pane, .result-empty { min-height: 0; }
+}
+
+/* a strip of key figures under the page head, as on golubmail.com */
+.b-stats { background: var(--surface); border-bottom: 1px solid var(--border); }
+.b-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.b-stats-grid > * { display: grid; gap: .15rem; padding: 1.75rem .75rem; text-align: center; }
+.b-stats-grid > * + * { border-inline-start: 1px solid var(--border); }
+.b-stats strong { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; font-size: 2rem; font-weight: 650; letter-spacing: -.03em; line-height: 1.1; }
+.b-stats strong img, .b-stats strong svg { inline-size: 1.6rem; block-size: 1.6rem; }
+.b-stats span { color: var(--muted); font-size: .92rem; }
+/* figures that link somewhere get a hover background */
+a.b-stat { color: var(--text); text-decoration: none; transition: background .15s ease; }
+a.b-stat:hover { background: var(--bg-alt); }
+@media (max-width: 640px) {
+  .b-stats-grid { grid-template-columns: 1fr 1fr; }
+  .b-stats-grid > :nth-child(3) { border-inline-start: 0; }
+  .b-stats-grid > :nth-child(n + 3) { border-top: 1px solid var(--border); }
+}
+
+/* code with a title bar and a copy button */
+.code { margin: 1rem 0 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--code-bg); }
+.code-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .4rem .5rem .4rem 1rem; border-bottom: 1px solid var(--border); background: var(--bg-alt); color: var(--muted); font-size: .85rem; font-family: var(--mono); }
+.code-bar .btn { min-height: 1.9rem; padding: 0 .75rem; font-size: .82rem; }
+.code pre { margin: 0; border: 0; border-radius: 0; }
+
+/* tighter result rows, so the whole result fits beside the check form */
+.result-head { padding: .9rem 1.2rem; gap: 1rem; }
+.result-head .score { width: 4.1rem; height: 4.1rem; }
+.result-head .score span { width: 3.3rem; height: 3.3rem; font-size: 1.25rem; }
+.checks li { padding: .45rem 1.2rem; gap: .65rem; grid-template-columns: 1.3rem 1fr auto; line-height: 1.35; }
+.checks .mark { width: 1.3rem; height: 1.3rem; font-size: .72rem; margin-top: .1rem; }
+.check-name { font-size: .95rem; }
+.checks .check-detail { font-size: .84rem; }
+.points { font-size: .9rem; }
+.result-foot { padding: .7rem 1.2rem; }

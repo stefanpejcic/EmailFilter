@@ -1,6 +1,7 @@
 <!--meta {"description": "Check if an email address is real, disposable or fake. Free, open-source email validation API you host yourself, with a live demo that runs in your browser."} -->
     <section class="hero" id="demo">
-      <div class="wrap">
+      <div class="wrap hero-grid">
+        <div class="hero-main">
         <p class="eyebrow">Free and open source · MIT · v{{version}}</p>
         <h1>Is this email address real?</h1>
         <p class="lede">EmailFilter is a self-hosted email validation API. It catches disposable, fake and mistyped addresses before they reach your sign-up form, mailing list or mail server. Try it here: the check runs in your browser.</p>
@@ -17,9 +18,22 @@
           <button type="button" class="chip" data-email="lottery.winner@example.org">lottery.winner@example.org</button>
         </p>
         <p class="privacy-note">Your address never leaves your browser. Only the domain is sent: to Cloudflare DNS for the mail servers and to the domain's registry for its age.</p>
-
-        <div id="result" class="result" aria-live="polite" hidden></div>
         <p id="load-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="result-pane">
+          <div class="result-empty" aria-hidden="true">
+            <div class="score"><span>?</span></div>
+            <p><strong>The result shows up here</strong>Type an address or pick an example: you get the score, the verdict and every check that made it.</p>
+            <ul>
+              <li><span class="mark off">–</span>Disposable domain</li>
+              <li><span class="mark off">–</span>Mail servers</li>
+              <li><span class="mark off">–</span>Domain age</li>
+              <li><span class="mark off">–</span>Gibberish and spam words</li>
+            </ul>
+          </div>
+          <div id="result" class="result" aria-live="polite" hidden></div>
+        </div>
       </div>
     </section>
 
