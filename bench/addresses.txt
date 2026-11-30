@@ -1,0 +1,48 @@
+# Labeled addresses for the accuracy table: address, then what a good
+# validator should answer. "accept" addresses are postmaster@ of real
+# domains, which RFC 5321 requires to exist.
+# disposable services everyone lists
+test@mailinator.com reject disposable
+test@guerrillamail.com reject disposable
+test@10minutemail.com reject disposable
+test@yopmail.com reject disposable
+test@temp-mail.org reject disposable
+test@trashmail.com reject disposable
+test@sharklasers.com reject disposable
+test@maildrop.cc reject disposable
+test@dispostable.com reject disposable
+test@throwawaymail.com reject disposable
+# domains that do not exist
+test@nonexistent-domain-zz9k2.com reject no-domain
+test@this-domain-does-not-exist-4q7.net reject no-domain
+test@qwzxkv-no-such-host.org reject no-domain
+# domains that take no mail (null MX, RFC 7505)
+test@example.com reject null-mx
+test@example.org reject null-mx
+# not valid syntax
+plainaddress reject syntax
+john..doe@gmail.com reject syntax
+@gmail.com reject syntax
+john@ reject syntax
+john,doe@gmail.com reject syntax
+# real domains
+postmaster@gmail.com accept real
+postmaster@outlook.com accept real
+postmaster@yahoo.com accept real
+postmaster@proton.me accept real
+postmaster@icloud.com accept real
+postmaster@gmx.de accept real
+postmaster@zoho.com accept real
+postmaster@github.com accept real
+postmaster@gitlab.com accept real
+postmaster@wikipedia.org accept real
+postmaster@mozilla.org accept real
+postmaster@debian.org accept real
+postmaster@kernel.org accept real
+postmaster@apache.org accept real
+postmaster@python.org accept real
+postmaster@cloudflare.com accept real
+postmaster@digitalocean.com accept real
+postmaster@hetzner.com accept real
+postmaster@fastmail.com accept real
+postmaster@pejcic.rs accept real

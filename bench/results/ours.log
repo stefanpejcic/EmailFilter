@@ -1,0 +1,51 @@
+ef2_idle_mem 11.45MB 
+ef1_idle_mem 264.7MB 
+== ef2 cold
+{
+  "concurrency": 1,
+  "failed": 0,
+  "max_ms": 10006.558,
+  "p50_ms": 493.654,
+  "p95_ms": 10005.322,
+  "p99_ms": 10006.558,
+  "req_per_s": 0.5733664025878715,
+  "requests": 40,
+  "seconds": 69.763417981,
+  "statuses": {
+    "200": 35,
+    "422": 5
+  }
+}
+== ef2 warm
+{
+  "concurrency": 10,
+  "failed": 0,
+  "max_ms": 3.984,
+  "p50_ms": 0.421,
+  "p95_ms": 0.967,
+  "p99_ms": 1.562,
+  "req_per_s": 19952.353301459636,
+  "requests": 5000,
+  "seconds": 0.250597006,
+  "statuses": {
+    "200": 5000
+  }
+}
+ef2_after_load_mem 24.94MB  peak n/a
+== ef1 load
+{
+  "concurrency": 10,
+  "failed": 0,
+  "max_ms": 5485.337,
+  "p50_ms": 1750.846,
+  "p95_ms": 3705.057,
+  "p99_ms": 5485.337,
+  "req_per_s": 5.40687192121355,
+  "requests": 100,
+  "seconds": 18.494982211,
+  "statuses": {
+    "200": 100
+  }
+}
+ef1_after_load_mem 295MB  peak 312717312
+DONE

@@ -8,74 +8,162 @@
 
     <section class="section">
       <div class="wrap">
-        <h2>The checks</h2>
-        <div class="feature-rows">
-          <article class="feature-row">
-            <div>
-              <h3>Syntax</h3>
-              <p>Addresses are parsed the way mail servers read them: one <code>@</code>, a local part of at most 64 characters, a domain with valid labels. Internationalized domains such as <code>ime@pošta.rs</code> are converted to their ASCII form, and Unicode local parts are allowed. IP addresses and special-use names like <code>localhost</code> or <code>.test</code> are refused.</p>
+        <h2>Customizable email intelligence</h2>
+        <p class="section-lede">The data you need to decide about an address, in one JSON answer. Each check adds or takes away points; the weights are yours to change.</p>
+        <div class="fcards">
+          <article class="fcard s3">
+            <div class="fviz" aria-hidden="true">
+              <div class="fviz-box">
+                <span class="fviz-label">Email</span>
+                <span class="fviz-input bad">john@mailinator.com<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"/></svg></span>
+                <span class="fviz-step"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{"disposable": <b>true</b>}</code></span>
+                <span class="fviz-step l2"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fviz-out bad">Block</span></span>
+              </div>
             </div>
-            <pre><code>{"detail": "invalid email address: misplaced dot in local part"}</code></pre>
-          </article>
-          <article class="feature-row">
-            <div>
+            <div class="fcard-text">
               <h3>Disposable email detection</h3>
               <p>The domain is matched against {{disposable-count}} temporary and throwaway email domains, updated every day. Parent domains count too, so an entry for <code>mailinator.com</code> also catches <code>eu.mailinator.com</code>. <a href="/disposable-email-domains/">Browse the list</a>.</p>
             </div>
-            <pre><code>"disposable": true</code></pre>
           </article>
-          <article class="feature-row">
-            <div>
-              <h3>Mail servers (MX)</h3>
+          <article class="fcard s3">
+            <div class="fviz" aria-hidden="true">
+              <div class="fviz-box">
+                <span class="fviz-label">Email</span>
+                <span class="fviz-input ok">anna@gmail.com<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0Zm13.36-1.81a.75.75 0 1 0-1.22-.88l-3.24 4.53-1.62-1.62a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.09l3.75-5.25Z"/></svg></span>
+                <span class="fviz-step"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{"mx_exists": <b>true</b>}</code></span><span class="fviz-step"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{"mx_records": ["gmail-smtp-in.l.google.com", …]}</code></span>
+                <span class="fviz-step l2"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fviz-out ok">Ok</span></span>
+              </div>
+            </div>
+            <div class="fcard-text">
+              <h3>MX records validation</h3>
               <p>A domain without mail servers cannot receive email. EmailFilter looks up the MX records in priority order and understands the null MX record (RFC 7505) that domains use to say they take no mail.</p>
             </div>
-            <pre><code>"mx_exists": true,
-"mx_records": ["mx1.example.com", "mx2.example.com"]</code></pre>
           </article>
-          <article class="feature-row">
-            <div>
+          <article class="fcard s2">
+            <div class="fviz" aria-hidden="true">
+              <div class="fviz-box">
+                <span class="fviz-label">Email</span>
+                <span class="fviz-input ok">anna@gmail.com<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0Zm13.36-1.81a.75.75 0 1 0-1.22-.88l-3.24 4.53-1.62-1.62a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.09l3.75-5.25Z"/></svg></span>
+                <span class="fviz-step"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{"smtp_valid": <b>true</b>}</code></span>
+                <span class="fviz-step l2"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fviz-out ok">Ok</span></span>
+              </div>
+            </div>
+            <div class="fcard-text">
               <h3>Mailbox check over SMTP</h3>
-              <p>EmailFilter connects to the domain's mail server and asks whether it would accept mail for the address, then disconnects before any message is sent. It tries the servers in priority order and does not mistake a block of its own IP address for a missing mailbox.</p>
+              <p>Asks the domain's mail server whether it would accept mail for the address, then disconnects before any message is sent. A block of our own IP is not mistaken for a missing mailbox.</p>
             </div>
-            <pre><code>"smtp_valid": true</code></pre>
           </article>
-          <article class="feature-row">
-            <div>
+          <article class="fcard s2">
+            <div class="fviz" aria-hidden="true">
+              <div class="fviz-box">
+                <span class="fviz-label">Email</span>
+                <span class="fviz-input warn">sales@catch-all.example<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0Zm8.7-4.3a1.05 1.05 0 1 1 2.1 0l-.3 5.1a.75.75 0 0 1-1.5 0l-.3-5.1ZM12 17.25a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg></span>
+                <span class="fviz-step"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{"catch_all": <b>true</b>}</code></span>
+                <span class="fviz-step l2"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fviz-out warn">No proof</span></span>
+              </div>
+            </div>
+            <div class="fcard-text">
               <h3>Catch-all detection</h3>
-              <p>Some servers accept every address. EmailFilter asks about a random mailbox too; if that is accepted, the server is a catch-all and its answer proves nothing, so no points are given for it.</p>
+              <p>Some servers accept every address. EmailFilter also asks about a random mailbox; if that is accepted too, the answer proves nothing and no points are given.</p>
             </div>
-            <pre><code>"catch_all": true,
-"smtp_valid": false</code></pre>
           </article>
-          <article class="feature-row">
-            <div>
+          <article class="fcard s2">
+            <div class="fviz" aria-hidden="true">
+              <div class="fviz-box">
+                <span class="fviz-label">Email</span>
+                <span class="fviz-input bad">hello@new-shop.example<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"/></svg></span>
+                <span class="fviz-step"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{"new_domain": <b>true</b>}</code></span><span class="fviz-step"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{"domain_age_in_days": <b>3</b>}</code></span>
+                <span class="fviz-step l2"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fviz-out bad">−10 points</span></span>
+              </div>
+            </div>
+            <div class="fcard-text">
               <h3>Domain age</h3>
-              <p>Domains registered a few days ago are a common sign of abuse. The registration date comes from the registry's RDAP service, with WHOIS as a fallback for TLDs without RDAP. An unknown date is never held against the address.</p>
+              <p>Domains registered a few days ago are a common sign of abuse. The date comes from RDAP, with WHOIS as a fallback. An unknown date is never held against the address.</p>
             </div>
-            <pre><code>"new_domain": false,
-"domain_age_in_days": 10950</code></pre>
           </article>
-          <article class="feature-row">
-            <div>
-              <h3>Gibberish and spam words</h3>
-              <p>Local parts with five or more consonants in a row, like <code>xkcdqwrt</code>, are flagged as gibberish. Words from your own spam keyword list, like <code>lottery</code> or <code>winner</code>, are flagged as spam.</p>
+          <article class="fcard s2">
+            <div class="fviz" aria-hidden="true">
+              <div class="fviz-box">
+                <span class="fviz-label">Email</span>
+                <span class="fviz-input bad">john..doe@gmail.com<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"/></svg></span>
+                <span class="fviz-step"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{"detail": "misplaced dot in local part"}</code></span>
+                <span class="fviz-step l2"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fviz-out bad">Invalid</span></span>
+              </div>
             </div>
-            <pre><code>"gibberish": true,
-"spam_keywords": false</code></pre>
+            <div class="fcard-text">
+              <h3>Syntax validation</h3>
+              <p>Parsed the way mail servers read addresses, with internationalized domains such as <code>ime@pošta.rs</code> supported. IP addresses and special-use names like <code>localhost</code> are refused.</p>
+            </div>
           </article>
-          <article class="feature-row">
-            <div>
-              <h3>Your whitelist and blacklist</h3>
-              <p>Trust or block whole domains, subdomains included. Changes through the API are saved to plain text files and apply to the next check, with no restart.</p>
+          <article class="fcard s2">
+            <div class="fviz" aria-hidden="true">
+              <div class="fviz-box">
+                <span class="fviz-label">Email</span>
+                <span class="fviz-input bad">xkcdqwrt@gmail.com<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"/></svg></span>
+                <span class="fviz-step"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{"gibberish": <b>true</b>}</code></span>
+                <span class="fviz-step l2"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fviz-out bad">−5 points</span></span>
+              </div>
             </div>
-            <pre><code>POST /whitelist?domain=example.com</code></pre>
+            <div class="fcard-text">
+              <h3>Gibberish detection</h3>
+              <p>Local parts with five or more consonants in a row, typed by smashing the keyboard, are flagged. Real names rarely have that many.</p>
+            </div>
           </article>
-          <article class="feature-row">
-            <div>
-              <h3>Reputation</h3>
-              <p>Your applications report spam with one call. Each domain's share of reports per check lowers its score, up to the full reputation weight.</p>
+          <article class="fcard s2">
+            <div class="fviz" aria-hidden="true">
+              <div class="fviz-box">
+                <span class="fviz-label">Email</span>
+                <span class="fviz-input bad">lottery.winner@gmail.com<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"/></svg></span>
+                <span class="fviz-step"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{"spam_keywords": <b>true</b>}</code></span>
+                <span class="fviz-step l2"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fviz-out bad">−20 points</span></span>
+              </div>
             </div>
-            <pre><code>"reputation_penalty": -25</code></pre>
+            <div class="fcard-text">
+              <h3>Spam keywords check</h3>
+              <p>Validate addresses against your own spam keyword list. Words like <code>lottery</code> or <code>winner</code> anywhere before the @ lower the score.</p>
+            </div>
+          </article>
+          <article class="fcard s2">
+            <div class="fviz" aria-hidden="true">
+              <div class="fviz-box">
+                <span class="fviz-label">Email</span>
+                <span class="fviz-input ok">orders@partner.example<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0Zm13.36-1.81a.75.75 0 1 0-1.22-.88l-3.24 4.53-1.62-1.62a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.09l3.75-5.25Z"/></svg></span>
+                <span class="fviz-step"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{"whitelisted": <b>true</b>}</code></span>
+                <span class="fviz-step l2"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fviz-out ok">Accept</span></span>
+              </div>
+            </div>
+            <div class="fcard-text">
+              <h3>Custom whitelist</h3>
+              <p>Trust whole domains, subdomains included. Changes through the API are saved to a text file and apply to the next check, without a restart.</p>
+            </div>
+          </article>
+          <article class="fcard s2">
+            <div class="fviz" aria-hidden="true">
+              <div class="fviz-box">
+                <span class="fviz-label">Email</span>
+                <span class="fviz-input bad">deals@spammer.example<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"/></svg></span>
+                <span class="fviz-step"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{"blacklisted": <b>true</b>}</code></span>
+                <span class="fviz-step l2"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fviz-out bad">Block</span></span>
+              </div>
+            </div>
+            <div class="fcard-text">
+              <h3>Custom blacklist</h3>
+              <p>Block whole domains you never want to see again. A domain cannot be on both lists, so a mistake is easy to spot.</p>
+            </div>
+          </article>
+          <article class="fcard s2">
+            <div class="fviz" aria-hidden="true">
+              <div class="fviz-box">
+                <span class="fviz-label">Email</span>
+                <span class="fviz-input bad">info@reported.example<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12a9.75 9.75 0 1 1 19.5 0 9.75 9.75 0 0 1-19.5 0ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"/></svg></span>
+                <span class="fviz-step"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{"reputation_penalty": <b>-25</b>}</code></span>
+                <span class="fviz-step l2"><svg class="fviz-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5V15h14m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fviz-out bad">−25 points</span></span>
+              </div>
+            </div>
+            <div class="fcard-text">
+              <h3>Spam reports</h3>
+              <p>Your applications report spam with one API call. A domain's share of reports per check lowers its score, so abuse others reported reaches you too.</p>
+            </div>
           </article>
         </div>
         <p><a class="btn btn-ghost" href="/docs/scoring/">How the score is calculated</a></p>

@@ -501,3 +501,33 @@ tbody tr:last-child td { border-bottom: 0; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.5h5.5V8M9.5 2.5 2.5 9.5'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.5h5.5V8M9.5 2.5 2.5 9.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+
+/* features: a card per check, with a small picture of the address, the field it sets and what it does to the verdict */
+.fcards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+.fcard { grid-column: span 2; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+.fcard.s3 { grid-column: span 3; }
+.fviz { display: grid; place-items: center; min-height: 13.5rem; padding: 1.5rem 1.25rem; background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+.fviz-box { display: grid; gap: .5rem; inline-size: min(100%, 21rem); font-size: .875rem; }
+.fviz-label { font-weight: 600; color: var(--muted); }
+.fviz-input {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .55rem .6rem .55rem .9rem; border-radius: 8px; background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border); font-size: .95rem; overflow-wrap: anywhere;
+}
+.fviz-input svg { flex: none; inline-size: 1.25rem; block-size: 1.25rem; fill: currentColor; }
+.fviz-input.bad { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 45%, transparent); color: var(--bad); }
+.fviz-input.ok { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 45%, transparent); color: var(--ok); }
+.fviz-input.warn { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); }
+.fviz-step { display: flex; align-items: center; gap: .4rem; padding-inline-start: .4rem; min-width: 0; }
+.fviz-step.l2 { padding-inline-start: 2rem; }
+.fviz-arrow { flex: none; inline-size: 1.15rem; block-size: 1.15rem; color: var(--muted); }
+.fviz-step code { padding: .2rem .6rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: .8rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fviz-out { padding: .2rem .9rem; border-radius: 999px; font-weight: 700; border: 1px solid; }
+.fviz-out.bad { color: var(--bad); background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 30%, transparent); }
+.fviz-out.ok { color: var(--ok); background: var(--ok-soft); border-color: color-mix(in srgb, var(--ok) 30%, transparent); }
+.fviz-out.warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+.fcard-text { padding: 1.1rem 1.4rem 1.4rem; }
+.fcard-text h3 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.fcard-text p { margin: 0; color: var(--muted); font-size: .94rem; }
+@media (max-width: 1000px) { .fcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fcard, .fcard.s3 { grid-column: span 1; } }
+@media (max-width: 640px) { .fcards { grid-template-columns: 1fr; } }

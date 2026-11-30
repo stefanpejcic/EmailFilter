@@ -26,6 +26,7 @@ It runs as one container with no database. Lists are plain text files, settings 
 
 - [Privacy](#privacy)
 - [Features](#features)
+- [Benchmarks](#benchmarks)
 - [Quick start](#quick-start)
 - [Checking an address](#checking-an-address)
 - [How the score works](#how-the-score-works)
@@ -71,6 +72,27 @@ Email verification services see every address you send them. EmailFilter does th
 - Caching of MX, SMTP and domain age results
 - Built-in Postfix policy service for Postfix and Proxmox Mail Gateway
 - Health check endpoint and Docker `HEALTHCHECK`
+
+## Benchmarks
+
+### EmailFilter 2.0 and the Python version 1.x
+
+**About 37 times smaller, about 23 times less memory, and thousands of times more checks per second once the network answers are cached.**
+
+Both versions ran side by side on the same server with their default settings and checked the same addresses. The better value in each row is in bold.
+
+| | EmailFilter 2.0 (Go) | EmailFilter 1.x (Python) |
+|---|---|---|
+| Image unpacked | **13.2 MB** | 489 MB |
+| RAM at idle | **11.5 MB** | 265 MB |
+| RAM after the load test | **25 MB** | 313 MB peak |
+| Repeat checks, 10 at a time | **19,952 req/s**, 0.4 ms median, 1.6 ms p99 | 5.4 req/s, 1,751 ms median, 5,485 ms p99 |
+| First check of an address, median | **494 ms** | 778 ms |
+| Labelled addresses judged right | **40 of 40** | 33 of 40 |
+
+The Python version accepted 4 of the 10 disposable addresses (its disposable penalty was too weak to outweigh working mail servers), accepted both null MX domains and failed with an error on one domain that does not exist.
+
+How it was measured, on 30 November 2026: a shared 8-core VPS that also runs OpenPanel and other sites, so the numbers are a floor, not a lab result. Each version ran as one container: 2.0 from its published image with the fix from commit `1569c6b`, 1.x from the image its Dockerfile builds. The accuracy row checks 40 labelled addresses one at a time on fresh containers: 10 well-known disposable services, 3 domains that do not exist, 2 null MX domains, 5 invalid addresses and 20 `postmaster@` addresses of real domains (RFC 5321 requires them to exist). The disposable domains are on EmailFilter's own list, so that row favours EmailFilter. The load row sends 5,000 checks of the 20 real addresses, 10 at a time (only 100 to the Python version, which asks the mail server again on every check). The first check of an address waits for DNS, the mail server and the registry; four of the 40 mail servers did not answer and took the full 5 or 10 second SMTP timeout. The tool, the addresses and the raw answers are in [`bench`](bench).
 
 ## Quick start
 
