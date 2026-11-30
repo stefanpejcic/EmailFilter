@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # Scores recorded answers against addresses.txt: python3 score.py TOOL answers.jsonl
-import json, sys
+import json, os, sys
 
 labels = {}
-for line in open('addresses.txt'):
+for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'addresses.txt')):
     if line.strip() and not line.startswith('#'):
         email, want, cat = line.split()
         labels[email] = (want, cat)
