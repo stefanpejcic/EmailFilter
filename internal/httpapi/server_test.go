@@ -16,7 +16,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stefanpejcic/emailfilter/internal/checks"
 	"github.com/stefanpejcic/emailfilter/internal/filter"
 	"github.com/stefanpejcic/emailfilter/internal/lists"
 	"github.com/stefanpejcic/emailfilter/internal/reputation"
@@ -32,8 +31,8 @@ func (fakeNet) MX(_ context.Context, d string) ([]string, error) {
 	return nil, nil
 }
 
-func (fakeNet) SMTP(context.Context, []string, string) checks.SMTPResult {
-	return checks.SMTPResult{Checked: true, Valid: true}
+func (fakeNet) SMTP(context.Context, []string, string) filter.SMTPResult {
+	return filter.SMTPResult{Checked: true, Valid: true}
 }
 
 func (fakeNet) DomainAge(context.Context, string) (time.Time, bool) { return time.Time{}, false }

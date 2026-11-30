@@ -11,7 +11,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stefanpejcic/emailfilter/internal/checks"
 	"github.com/stefanpejcic/emailfilter/internal/email"
 	"github.com/stefanpejcic/emailfilter/internal/lists"
 	"github.com/stefanpejcic/emailfilter/internal/reputation"
@@ -27,8 +26,8 @@ type FakeNetwork struct {
 
 func (n FakeNetwork) MX(_ context.Context, d string) ([]string, error) { return n.MXHosts[d], nil }
 
-func (n FakeNetwork) SMTP(_ context.Context, _ []string, addr string) checks.SMTPResult {
-	return checks.SMTPResult{Checked: true, Valid: n.Valid[addr]}
+func (n FakeNetwork) SMTP(_ context.Context, _ []string, addr string) SMTPResult {
+	return SMTPResult{Checked: true, Valid: n.Valid[addr]}
 }
 
 func (n FakeNetwork) DomainAge(_ context.Context, d string) (time.Time, bool) {
@@ -66,6 +65,12 @@ func check(t *testing.T, f *Filter, addr string) Result {
 		t.Fatal(err)
 	}
 	return f.Check(context.Background(), a)
+}
+
+func TestGibberish(t *testing.T) {
+	if !Gibberish("xkcdqwrt") || Gibberish("john.smith") {
+		t.Fatal("gibberish detection is wrong")
+	}
 }
 
 func TestScoring(t *testing.T) {

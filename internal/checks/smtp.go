@@ -12,18 +12,9 @@ import (
 	"net/textproto"
 	"strings"
 	"time"
-)
 
-// SMTPResult is the outcome of an SMTP mailbox probe.
-type SMTPResult struct {
-	// Checked is true when a mail server gave a definite answer.
-	Checked bool
-	// Valid is true when the server accepted the mailbox and is not a catch-all.
-	Valid bool
-	// CatchAll is true when the server also accepted a random mailbox, so
-	// its answer says nothing about this one.
-	CatchAll bool
-}
+	"github.com/stefanpejcic/emailfilter/internal/filter"
+)
 
 const (
 	smtpTTL      = time.Hour
@@ -33,7 +24,7 @@ const (
 // SMTP asks the domain's mail servers, in order, whether they accept mail
 // for addr, without sending any mail. Hosts that cannot be reached, answer
 // with a temporary error or refuse for policy reasons are skipped.
-func (c *Checker) SMTP(ctx context.Context, hosts []string, addr string) SMTPResult {
+func (c *Checker) SMTP(ctx context.Context, hosts []string, addr string) filter.SMTPResult {
 	if r, ok := c.smtp.Get(addr); ok {
 		return r
 	}
@@ -41,7 +32,7 @@ func (c *Checker) SMTP(ctx context.Context, hosts []string, addr string) SMTPRes
 	case c.smtpSem <- struct{}{}:
 		defer func() { <-c.smtpSem }()
 	case <-ctx.Done():
-		return SMTPResult{}
+		return filter.SMTPResult{}
 	}
 	for i, h := range hosts {
 		if i >= maxSMTPHosts || ctx.Err() != nil {
@@ -52,16 +43,16 @@ func (c *Checker) SMTP(ctx context.Context, hosts []string, addr string) SMTPRes
 			return r
 		}
 	}
-	return SMTPResult{}
+	return filter.SMTPResult{}
 }
 
 // probe returns ok=false when the host gave no definite answer.
-func (c *Checker) probe(ctx context.Context, host, addr string) (SMTPResult, bool) {
+func (c *Checker) probe(ctx context.Context, host, addr string) (filter.SMTPResult, bool) {
 	ctx, cancel := context.WithTimeout(ctx, c.cfg.SMTPTimeout)
 	defer cancel()
 	conn, err := c.dialer.DialContext(ctx, "tcp", net.JoinHostPort(host, c.cfg.SMTPPort))
 	if err != nil {
-		return SMTPResult{}, false
+		return filter.SMTPResult{}, false
 	}
 	defer conn.Close()
 	if dl, ok := ctx.Deadline(); ok {
@@ -72,26 +63,26 @@ func (c *Checker) probe(ctx context.Context, host, addr string) (SMTPResult, boo
 
 	cl, err := smtp.NewClient(conn, host)
 	if err != nil {
-		return SMTPResult{}, false
+		return filter.SMTPResult{}, false
 	}
 	defer cl.Close()
 	if err := cl.Hello(c.cfg.HeloName); err != nil {
-		return SMTPResult{}, false
+		return filter.SMTPResult{}, false
 	}
 	if err := cl.Mail(c.cfg.MailFrom); err != nil {
-		return SMTPResult{}, false
+		return filter.SMTPResult{}, false
 	}
 	if err := cl.Rcpt(addr); err != nil {
 		if mailboxRejected(err) {
 			_ = cl.Quit()
-			return SMTPResult{Checked: true}, true
+			return filter.SMTPResult{Checked: true}, true
 		}
-		return SMTPResult{}, false
+		return filter.SMTPResult{}, false
 	}
 	// A server that accepts a random mailbox accepts everything.
 	catchAll := cl.Rcpt(randomLocal()+"@"+addr[strings.LastIndexByte(addr, '@')+1:]) == nil
 	_ = cl.Quit()
-	return SMTPResult{Checked: true, Valid: !catchAll, CatchAll: catchAll}, true
+	return filter.SMTPResult{Checked: true, Valid: !catchAll, CatchAll: catchAll}, true
 }
 
 // mailboxRejected reports whether a RCPT error says the mailbox does not

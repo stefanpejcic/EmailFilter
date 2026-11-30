@@ -1,0 +1,106 @@
+<!--meta {"title": "Features", "description": "Every check EmailFilter runs on an email address: disposable domains, MX records, SMTP mailbox, catch-all, domain age, spam words, lists and reputation.", "nav": "features"} -->
+    <header class="page-head">
+      <div class="wrap">
+        <h1>Features</h1>
+        <p class="lede">One API call answers whether an email address is worth accepting. Each check adds or takes away points, and the total decides the verdict.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>The checks</h2>
+        <div class="feature-rows">
+          <article class="feature-row">
+            <div>
+              <h3>Syntax</h3>
+              <p>Addresses are parsed the way mail servers read them: one <code>@</code>, a local part of at most 64 characters, a domain with valid labels. Internationalized domains such as <code>ime@pošta.rs</code> are converted to their ASCII form, and Unicode local parts are allowed. IP addresses and special-use names like <code>localhost</code> or <code>.test</code> are refused.</p>
+            </div>
+            <pre><code>{"detail": "invalid email address: misplaced dot in local part"}</code></pre>
+          </article>
+          <article class="feature-row">
+            <div>
+              <h3>Disposable email detection</h3>
+              <p>The domain is matched against {{disposable-count}} temporary and throwaway email domains, updated every day. Parent domains count too, so an entry for <code>mailinator.com</code> also catches <code>eu.mailinator.com</code>. <a href="/disposable-email-domains/">Browse the list</a>.</p>
+            </div>
+            <pre><code>"disposable": true</code></pre>
+          </article>
+          <article class="feature-row">
+            <div>
+              <h3>Mail servers (MX)</h3>
+              <p>A domain without mail servers cannot receive email. EmailFilter looks up the MX records in priority order and understands the null MX record (RFC 7505) that domains use to say they take no mail.</p>
+            </div>
+            <pre><code>"mx_exists": true,
+"mx_records": ["mx1.example.com", "mx2.example.com"]</code></pre>
+          </article>
+          <article class="feature-row">
+            <div>
+              <h3>Mailbox check over SMTP</h3>
+              <p>EmailFilter connects to the domain's mail server and asks whether it would accept mail for the address, then disconnects before any message is sent. It tries the servers in priority order and does not mistake a block of its own IP address for a missing mailbox.</p>
+            </div>
+            <pre><code>"smtp_valid": true</code></pre>
+          </article>
+          <article class="feature-row">
+            <div>
+              <h3>Catch-all detection</h3>
+              <p>Some servers accept every address. EmailFilter asks about a random mailbox too; if that is accepted, the server is a catch-all and its answer proves nothing, so no points are given for it.</p>
+            </div>
+            <pre><code>"catch_all": true,
+"smtp_valid": false</code></pre>
+          </article>
+          <article class="feature-row">
+            <div>
+              <h3>Domain age</h3>
+              <p>Domains registered a few days ago are a common sign of abuse. The registration date comes from the registry's RDAP service, with WHOIS as a fallback for TLDs without RDAP. An unknown date is never held against the address.</p>
+            </div>
+            <pre><code>"new_domain": false,
+"domain_age_in_days": 10950</code></pre>
+          </article>
+          <article class="feature-row">
+            <div>
+              <h3>Gibberish and spam words</h3>
+              <p>Local parts with five or more consonants in a row, like <code>xkcdqwrt</code>, are flagged as gibberish. Words from your own spam keyword list, like <code>lottery</code> or <code>winner</code>, are flagged as spam.</p>
+            </div>
+            <pre><code>"gibberish": true,
+"spam_keywords": false</code></pre>
+          </article>
+          <article class="feature-row">
+            <div>
+              <h3>Your whitelist and blacklist</h3>
+              <p>Trust or block whole domains, subdomains included. Changes through the API are saved to plain text files and apply to the next check, with no restart.</p>
+            </div>
+            <pre><code>POST /whitelist?domain=example.com</code></pre>
+          </article>
+          <article class="feature-row">
+            <div>
+              <h3>Reputation</h3>
+              <p>Your applications report spam with one call. Each domain's share of reports per check lowers its score, up to the full reputation weight.</p>
+            </div>
+            <pre><code>"reputation_penalty": -25</code></pre>
+          </article>
+        </div>
+        <p><a class="btn btn-ghost" href="/docs/scoring/">How the score is calculated</a></p>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <h2>Built to run on your own server</h2>
+        <div class="features">
+          <article><h3>One small container</h3><p>A single Go binary in a distroless image, about 5 MB to download, running as a non-root user. Images for amd64 and arm64, signed with cosign.</p></article>
+          <article><h3>No database</h3><p>Lists are text files you can edit or keep in git. Reputation is a JSON file saved every 30 seconds and on shutdown.</p></article>
+          <article><h3>Changes apply at once</h3><p>Whitelist, blacklist and weights change through the API without a restart. List files changed on disk are reloaded within a minute.</p></article>
+          <article><h3>Safe by default</h3><p>API key, per-IP rate limiting, trusted proxies, and outgoing connections that refuse private and internal addresses.</p></article>
+          <article><h3>Mail server ready</h3><p>A built-in Postfix policy service rejects bad senders in Postfix and Proxmox Mail Gateway; a small script does the same for Exim.</p></article>
+          <article><h3>Private</h3><p>No third-party API, no telemetry. Addresses are not saved or logged at the default log level.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap narrow">
+        <h2>Questions</h2>
+        <details><summary>Can EmailFilter tell me for certain that an address exists?</summary><p>Only the domain's mail server knows. When it answers the SMTP check, EmailFilter reports it; when the server is a catch-all, greylists, or the check cannot reach it, the score relies on the other signals instead.</p></details>
+        <details><summary>Why is the SMTP check off in the demo?</summary><p>Browsers cannot open SMTP connections. A self-hosted server does the check, provided its outgoing port 25 is open.</p></details>
+        <details><summary>Does it detect role addresses like info@ or free providers like Gmail?</summary><p>Not as separate fields yet. Gmail and other free providers are listed on the <a href="/generic-email-domains/">generic domains page</a>; you can add role words to the spam keyword list if you want to score them down.</p></details>
+      </div>
+    </section>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="system" data-base="{{base}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="EmailFilter releases" href="https://github.com/stefanpejcic/EmailFilter/releases.atom">
+  <link rel="alternate" type="text/plain" title="EmailFilter for AI tools" href="/llms.txt">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1513" media="(prefers-color-scheme: dark)">
+  <meta property="og:site_name" content="EmailFilter">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta name="twitter:card" content="summary">
+  {{head}}
+  <script>
+    // same choice and storage as the theme switch, applied before first paint
+    try {
+      const t = localStorage.getItem('emailfilter_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/" aria-label="EmailFilter home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="4" fill="currentColor" opacity=".16"/><path d="M4 9l12 9 12-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="23" r="6.5" fill="var(--accent)"/><path d="M22.2 23.1l2 2 3.6-3.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>EmailFilter</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="/features/" data-nav="features">Features</a>
+        <a href="/disposable-email-domains/" data-nav="lists">Domain lists</a>
+        <a href="/docs/" data-nav="docs">Docs</a>
+        <a href="/download/" data-nav="download">Download</a>
+        <a href="/support/" data-nav="support">Support</a>
+      </nav>
+      <div class="top-end">
+        <a class="btn btn-ghost btn-small gh" href="https://github.com/stefanpejcic/EmailFilter" aria-label="EmailFilter on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.3 18.3 4.6 18.3 4.6c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span class="gh-label">GitHub</span>
+        </a>
+        <a class="btn btn-small demo-btn" href="/#demo">Try the demo</a>
+        <button class="btn btn-ghost btn-icon menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+{{content}}
+  </main>
+{{cta}}
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="foot-about">
+        <a class="brand" href="/"><img src="/favicon.svg" alt="" width="24" height="24"><span>EmailFilter</span></a>
+        <p>Self-hosted email validation API. Catches disposable, fake and mistyped addresses without sending them to anyone.</p>
+        <div class="themes" role="radiogroup" aria-label="Theme">
+          <button type="button" role="radio" data-value="system" aria-label="Match the system" title="Match the system"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 14h4M8 11v3"/></svg></button>
+          <button type="button" role="radio" data-value="light" aria-label="Light" title="Light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg></button>
+          <button type="button" role="radio" data-value="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z"/></svg></button>
+        </div>
+      </div>
+      <nav aria-label="EmailFilter">
+        <h2>EmailFilter</h2>
+        <a href="/features/">Features</a>
+        <a href="/#demo">Live demo</a>
+        <a href="/download/">Download</a>
+        <a href="/news/">News</a>
+      </nav>
+      <nav aria-label="Domain lists">
+        <h2>Domain lists</h2>
+        <a href="/disposable-email-domains/">Disposable domains</a>
+        <a href="/generic-email-domains/">Generic domains</a>
+        <a href="/domain/">Check a domain</a>
+      </nav>
+      <nav aria-label="Documentation">
+        <h2>Docs</h2>
+        <a href="/docs/installation/">Installation</a>
+        <a href="/docs/api/">API reference</a>
+        <a href="/docs/postfix/">Postfix</a>
+        <a href="/docs/troubleshooting/">Troubleshooting</a>
+      </nav>
+      <nav aria-label="Community">
+        <h2>Community</h2>
+        <a href="/support/">Support</a>
+        <a href="https://github.com/stefanpejcic/EmailFilter/issues/new" target="_blank" rel="noopener">Report a bug<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://github.com/stefanpejcic/EmailFilter" target="_blank" rel="noopener">Source code<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="/license/">License</a>
+      </nav>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>EmailFilter {{version}} · Free software under the <a href="/license/">MIT license</a></span>
+      <span>No cookies, no analytics, no tracking on this site.</span>
+    </div>
+  </footer>
+</body>
+</html>

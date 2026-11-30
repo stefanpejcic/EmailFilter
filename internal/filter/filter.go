@@ -7,21 +7,40 @@ package filter
 import (
 	"context"
 	"log/slog"
+	"regexp"
 	"sync"
 	"time"
 
-	"github.com/stefanpejcic/emailfilter/internal/checks"
 	"github.com/stefanpejcic/emailfilter/internal/email"
 	"github.com/stefanpejcic/emailfilter/internal/lists"
 	"github.com/stefanpejcic/emailfilter/internal/reputation"
 	"github.com/stefanpejcic/emailfilter/internal/scores"
 )
 
-// Network is the part of checks.Checker the filter uses.
+// Network does the checks that need the network: checks.Checker on the
+// server, webnet.Net in the browser demo.
 type Network interface {
 	MX(ctx context.Context, domain string) ([]string, error)
-	SMTP(ctx context.Context, hosts []string, addr string) checks.SMTPResult
+	SMTP(ctx context.Context, hosts []string, addr string) SMTPResult
 	DomainAge(ctx context.Context, domain string) (time.Time, bool)
+}
+
+// SMTPResult is the outcome of an SMTP mailbox probe.
+type SMTPResult struct {
+	// Checked is true when a mail server gave a definite answer.
+	Checked bool
+	// Valid is true when the server accepted the mailbox and is not a catch-all.
+	Valid bool
+	// CatchAll is true when the server also accepted a random mailbox, so
+	// its answer says nothing about this one.
+	CatchAll bool
+}
+
+var gibberishRe = regexp.MustCompile(`(?i)[bcdfghjklmnpqrstvwxyz]{5,}`)
+
+// Gibberish reports whether the local part has five or more consonants in a row.
+func Gibberish(local string) bool {
+	return gibberishRe.MatchString(local)
 }
 
 // Options configures a Filter.
@@ -90,13 +109,13 @@ func (f *Filter) Check(ctx context.Context, a email.Address) Result {
 		Blacklisted:  f.lists.Has(lists.Blacklist, d),
 		Whitelisted:  f.lists.Has(lists.Whitelist, d),
 		SpamKeywords: f.lists.ContainsKeyword(a.Local),
-		Gibberish:    checks.Gibberish(a.Local),
+		Gibberish:    Gibberish(a.Local),
 	}
 
 	var (
 		wg      sync.WaitGroup
 		hosts   []string
-		smtp    checks.SMTPResult
+		smtp    SMTPResult
 		created time.Time
 		known   bool
 	)

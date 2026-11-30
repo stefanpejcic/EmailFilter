@@ -1,4 +1,5 @@
 /emailfilter
 /bin/
+/_site/
 /data/*
 !/data/.gitkeep

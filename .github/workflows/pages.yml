@@ -1,0 +1,61 @@
+name: pages
+
+# The website and the browser demo, built from site/ and the Go code
+# compiled to WebAssembly.
+on:
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - cmd/wasm/**
+      - internal/**
+      - lists/**
+      - go.mod
+      - go.sum
+      - scripts/build-site.sh
+      - .github/workflows/pages.yml
+  # the daily disposable domains update is committed with [skip ci], so
+  # the demo picks up the new list here
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # scripts/version.sh reads the tags
+          fetch-depth: 0
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: ./scripts/build-site.sh _site
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://stefanpejcic.github.io/EmailFilter/' }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+
+  # deploying from a separate job gives the uploaded artifact time to show up
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

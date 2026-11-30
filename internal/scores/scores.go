@@ -50,6 +50,11 @@ type Store struct {
 	cur  map[string]int
 }
 
+// NewMemory returns a store with the default weights that is never saved.
+func NewMemory() *Store {
+	return &Store{cur: Defaults()}
+}
+
 // Open loads custom weights from path over the defaults.
 func Open(path string) (*Store, error) {
 	s := &Store{path: path, cur: Defaults()}
@@ -109,19 +114,28 @@ func (s *Store) apply(custom map[string]int) (map[string]int, error) {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if err := os.MkdirAll(filepath.Dir(s.path), 0o750); err != nil {
-		return nil, err
-	}
-	tmp := s.path + ".tmp"
-	if err := os.WriteFile(tmp, append(b, '\n'), 0o600); err != nil {
-		return nil, err
-	}
-	if err := os.Rename(tmp, s.path); err != nil {
-		_ = os.Remove(tmp)
-		return nil, err
+	if s.path != "" {
+		if err := s.save(b); err != nil {
+			return nil, err
+		}
 	}
 	next := Defaults()
 	maps.Copy(next, custom)
 	s.cur = next
 	return maps.Clone(next), nil
+}
+
+func (s *Store) save(b []byte) error {
+	if err := os.MkdirAll(filepath.Dir(s.path), 0o750); err != nil {
+		return err
+	}
+	tmp := s.path + ".tmp"
+	if err := os.WriteFile(tmp, append(b, '\n'), 0o600); err != nil {
+		return err
+	}
+	if err := os.Rename(tmp, s.path); err != nil {
+		_ = os.Remove(tmp)
+		return err
+	}
+	return nil
 }

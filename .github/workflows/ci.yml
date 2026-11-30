@@ -33,6 +33,28 @@ jobs:
             exit 1
           }
       - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - name: browser demo (WebAssembly)
+        run: |
+          GOOS=js GOARCH=wasm go vet ./cmd/wasm
+          GOOS=js GOARCH=wasm go build -o /dev/null ./cmd/wasm
+          node --check site/static/*.js
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: gofmt and vet
+        working-directory: site
+        run: |
+          test -z "$(gofmt -l . | tee /dev/stderr)"
+          go vet ./...
+      # builds the pages, docs and demo, and fails on a broken link
+      - run: ./scripts/build-site.sh _site
 
   meta:
     runs-on: ubuntu-latest

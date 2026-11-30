@@ -14,6 +14,8 @@ import (
 	"regexp"
 	"strings"
 	"time"
+
+	"github.com/stefanpejcic/emailfilter/internal/rdap"
 )
 
 type ageEntry struct {
@@ -66,18 +68,6 @@ func (c *Checker) registrationDate(ctx context.Context, domain string) (time.Tim
 	return c.whoisDate(ctx, tld, domain)
 }
 
-// candidates returns the domain and its parents down to two labels, since
-// only the registered domain is known to the registry and there is no
-// public suffix list here: mail.example.co.uk, example.co.uk.
-func candidates(domain string) []string {
-	out := []string{domain}
-	for d := domain; strings.Count(d, ".") > 1 && len(out) < 4; {
-		d = d[strings.IndexByte(d, '.')+1:]
-		out = append(out, d)
-	}
-	return out
-}
-
 func (c *Checker) rdapBase(ctx context.Context, tld string) (string, error) {
 	c.bootMu.Lock()
 	defer c.bootMu.Unlock()
@@ -106,45 +96,16 @@ func (c *Checker) rdapBase(ctx context.Context, tld string) (string, error) {
 }
 
 func (c *Checker) fetchBootstrap(ctx context.Context) (map[string]string, error) {
-	var doc struct {
-		Services [][][]string `json:"services"`
-	}
+	var doc rdap.Bootstrap
 	if err := c.getJSON(ctx, c.cfg.RDAPBootstrapURL, &doc); err != nil {
 		return nil, fmt.Errorf("RDAP bootstrap: %w", err)
 	}
-	m := map[string]string{}
-	for _, svc := range doc.Services {
-		if len(svc) < 2 || len(svc[1]) == 0 {
-			continue
-		}
-		u := svc[1][0]
-		for _, cand := range svc[1] {
-			if strings.HasPrefix(cand, "https://") {
-				u = cand
-				break
-			}
-		}
-		if !strings.HasSuffix(u, "/") {
-			u += "/"
-		}
-		for _, t := range svc[0] {
-			m[strings.ToLower(t)] = u
-		}
-	}
-	if len(m) == 0 {
-		return nil, errors.New("RDAP bootstrap: no services")
-	}
-	return m, nil
+	return doc.Servers()
 }
 
 func (c *Checker) rdapDate(ctx context.Context, base, domain string) (time.Time, error) {
-	for _, cand := range candidates(domain) {
-		var doc struct {
-			Events []struct {
-				Action string `json:"eventAction"`
-				Date   string `json:"eventDate"`
-			} `json:"events"`
-		}
+	for _, cand := range rdap.Candidates(domain) {
+		var doc rdap.Domain
 		err := c.getJSON(ctx, base+"domain/"+cand, &doc)
 		if errors.Is(err, errNotFound) {
 			continue
@@ -152,12 +113,8 @@ func (c *Checker) rdapDate(ctx context.Context, base, domain string) (time.Time,
 		if err != nil {
 			return time.Time{}, err
 		}
-		for _, e := range doc.Events {
-			if e.Action == "registration" {
-				if t, err := time.Parse(time.RFC3339, e.Date); err == nil {
-					return t, nil
-				}
-			}
+		if t, ok := doc.Registered(); ok {
+			return t, nil
 		}
 		return time.Time{}, errNoDate
 	}
@@ -190,7 +147,7 @@ func (c *Checker) whoisDate(ctx context.Context, tld, domain string) (time.Time,
 	if err != nil {
 		return time.Time{}, err
 	}
-	for _, cand := range candidates(domain) {
+	for _, cand := range rdap.Candidates(domain) {
 		text, err := c.whoisQuery(ctx, srv, cand)
 		if err != nil {
 			return time.Time{}, err

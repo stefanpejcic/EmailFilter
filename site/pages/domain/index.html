@@ -1,0 +1,28 @@
+<!--meta {"title": "Check a domain", "description": "Is a domain disposable, a free email provider or a normal company domain? See its mail servers, name servers and addresses, looked up live in your browser.", "nav": "lists"} -->
+    <header class="page-head">
+      <div class="wrap">
+        <h1 id="domain-title">Check a domain</h1>
+        <p class="lede" id="domain-lede">Find out whether a domain is a disposable email service or a free email provider, and see its DNS records.</p>
+      </div>
+    </header>
+    <section class="section">
+      <div class="wrap">
+        <form class="domain-search" id="domain-form" role="search">
+          <label class="sr-only" for="domain-name">Domain</label>
+          <input id="domain-name" name="name" type="search" placeholder="mailinator.com" spellcheck="false" autocomplete="off">
+          <button class="btn" type="submit">Check</button>
+        </form>
+        <div id="domain-result" class="domain-result" aria-live="polite" hidden></div>
+        <p class="muted small">Looked up in your browser: the lists come from this site, the DNS records from Cloudflare DNS-over-HTTPS.</p>
+      </div>
+    </section>
+    <section class="section alt">
+      <div class="wrap narrow">
+        <h2>Questions</h2>
+        <details><summary>What are disposable email domains?</summary><p>Services that hand out temporary addresses, used once and thrown away. People use them to hide their real address or to get past sign-up limits, so they are a common source of fake accounts.</p></details>
+        <details><summary>What are generic email domains?</summary><p>Domains of large free email providers such as Gmail, Outlook and Yahoo. Their mailboxes are long-lived and belong to individuals rather than companies.</p></details>
+        <details><summary>Why block disposable email addresses?</summary><p>They lead to fake accounts, abused free trials and mailing lists full of addresses that stop working after an hour. Blocking them keeps your user data clean.</p></details>
+        <details><summary>How do I block disposable domains on my site?</summary><p><a href="/download/">Self-host EmailFilter</a> and send each new address to its API. Disposable domains, and their subdomains, are scored down and rejected.</p></details>
+      </div>
+    </section>
+    <script src="/domain.js" defer></script>

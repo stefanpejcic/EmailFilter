@@ -1,0 +1,116 @@
+<!--meta {"description": "Check if an email address is real, disposable or fake. Free, open-source email validation API you host yourself, with a live demo that runs in your browser."} -->
+    <section class="hero" id="demo">
+      <div class="wrap">
+        <p class="eyebrow">Free and open source · MIT · v{{version}}</p>
+        <h1>Is this email address real?</h1>
+        <p class="lede">EmailFilter is a self-hosted email validation API. It catches disposable, fake and mistyped addresses before they reach your sign-up form, mailing list or mail server. Try it here: the check runs in your browser.</p>
+
+        <form class="check" id="check-form" autocomplete="off" novalidate>
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" name="email" type="email" inputmode="email" spellcheck="false" placeholder="name@example.com" required>
+          <button class="btn" id="check-btn" type="submit" disabled>Loading…</button>
+        </form>
+        <p class="examples">Try:
+          <button type="button" class="chip" data-email="test@mailinator.com">test@mailinator.com</button>
+          <button type="button" class="chip" data-email="john.smith@gmail.com">john.smith@gmail.com</button>
+          <button type="button" class="chip" data-email="xkcdqwrt@nonexistent-domain-zz9.com">xkcdqwrt@nonexistent-domain-zz9.com</button>
+          <button type="button" class="chip" data-email="lottery.winner@example.org">lottery.winner@example.org</button>
+        </p>
+        <p class="privacy-note">Your address never leaves your browser. Only the domain is sent: to Cloudflare DNS for the mail servers and to the domain's registry for its age.</p>
+
+        <div id="result" class="result" aria-live="polite" hidden></div>
+        <p id="load-error" class="error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <section class="section" id="playground" hidden>
+      <div class="wrap">
+        <h2>Change the rules</h2>
+        <p class="section-lede">These settings live in this tab only. On your own server they are the <code>/scores</code>, <code>/whitelist</code> and <code>/blacklist</code> endpoints, and they apply immediately.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Score weights</h3>
+            <form id="weights" class="weights"></form>
+            <div class="row-actions">
+              <button type="button" class="btn btn-ghost" id="weights-reset">Restore defaults</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Whitelist and blacklist</h3>
+            <form id="list-form" class="list-form">
+              <label class="sr-only" for="list-domain">Domain</label>
+              <input id="list-domain" placeholder="example.com" spellcheck="false">
+              <button type="submit" class="btn btn-ghost" value="whitelist">Whitelist</button>
+              <button type="submit" class="btn btn-ghost" value="blacklist">Blacklist</button>
+            </form>
+            <ul id="list-items" class="list-items"></ul>
+            <p class="muted small">Entries also match subdomains: blacklisting <code>example.com</code> covers <code>mail.example.com</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="features">
+      <div class="wrap">
+        <h2>What it checks</h2>
+        <div class="features">
+          <article><h3>Disposable email detection</h3><p><span data-count>{{disposable-count}}</span> throwaway and temporary email domains, updated every day, subdomains included.</p></article>
+          <article><h3>Mail servers</h3><p>MX lookup in priority order. Domains with no mail servers, or a null MX, cannot receive email.</p></article>
+          <article><h3>Mailbox check over SMTP</h3><p>Asks the domain's mail server whether the mailbox exists, without sending mail, and recognises catch-all servers. Self-hosted only.</p></article>
+          <article><h3>Domain age</h3><p>Registration date from RDAP, with WHOIS as a fallback on the server. Brand-new domains are a common sign of abuse.</p></article>
+          <article><h3>Gibberish and spam words</h3><p>Flags local parts like <code>xkcdqwrt</code> and words such as <code>lottery</code> or <code>winner</code>, from a list you control.</p></article>
+          <article><h3>Your lists and reputation</h3><p>Whitelist and blacklist domains, and let spam reports lower a domain's score over time.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="self-host">
+      <div class="wrap">
+        <h2>Run it on your own server</h2>
+        <p class="section-lede">One container, about 5 MB to download, no database. The full version adds the SMTP mailbox check and WHOIS, and plugs into Postfix, Proxmox Mail Gateway and Exim.</p>
+        <div class="grid-2">
+          <div>
+            <h3>Start it</h3>
+<pre><code>git clone https://github.com/stefanpejcic/EmailFilter emailfilter
+cd emailfilter
+docker compose up -d</code></pre>
+            <h3>Check an address</h3>
+<pre><code>curl -X POST http://localhost:8000/filter-email \
+  -H "Content-Type: application/json" \
+  -d '{"email": "test@mailinator.com"}'</code></pre>
+          </div>
+          <div>
+            <h3>Works with</h3>
+            <ul class="ticks">
+              <li><strong>Sign-up forms and apps</strong>: one HTTP call, a JSON answer with a score and a verdict</li>
+              <li><strong>Postfix</strong>: built-in policy service, rejects bad senders during SMTP</li>
+              <li><strong>Proxmox Mail Gateway</strong>: the same policy service through a PMG template</li>
+              <li><strong>Exim</strong>: a small script in <code>acl_check_rcpt</code></li>
+            </ul>
+            <h3>Private by design</h3>
+            <ul class="ticks">
+              <li>No third-party API: addresses never leave your server</li>
+              <li>No database, no telemetry, nothing saved about people</li>
+              <li>API key, rate limiting and protection against internal network access</li>
+            </ul>
+            <p><a class="btn" href="/docs/installation/">Read the setup guide</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="faq">
+      <div class="wrap narrow">
+        <h2>Questions</h2>
+        <details><summary>What is EmailFilter?</summary><p>A free, open-source email validation API you run on your own server. Send it an email address and it answers with a score from 0 to 100 and a verdict, <code>accepted</code> or <code>rejected</code>, based on syntax, disposable domains, mail servers, the mailbox itself, domain age, spam keywords, your own lists and the domain's reputation.</p></details>
+        <details><summary>How is the demo different from the real thing?</summary><p>It is the same Go code, compiled to WebAssembly. Browsers cannot open SMTP or WHOIS connections, so the demo skips the mailbox check, and the domain age is only available for domains whose registry offers RDAP. A self-hosted server does both.</p></details>
+        <details><summary>Does the demo send my email address anywhere?</summary><p>No. Only the domain is sent: to Cloudflare DNS-over-HTTPS for the MX lookup and to the domain's registry for its registration date. A self-hosted server uses your own DNS resolver instead.</p></details>
+        <details><summary>Does the SMTP check send an email?</summary><p>No. The server asks the mail server whether it would accept mail for the address, then disconnects before any message is sent.</p></details>
+        <details><summary>Is it an alternative to ZeroBounce, NeverBounce or Kickbox?</summary><p>For the checks it does, yes, with no per-check fees and no data leaving your server. Those services also use large shared datasets about spam traps that a self-hosted tool does not have.</p></details>
+        <details><summary>Is it free?</summary><p>Yes. MIT license, no paid edition, no usage limits, no telemetry.</p></details>
+      </div>
+    </section>
+  
+    <link rel="preload" href="emailfilter.wasm" as="fetch" type="application/wasm" crossorigin>
+    <script src="wasm_exec.js" defer></script>
+    <script src="demo.js" defer></script>

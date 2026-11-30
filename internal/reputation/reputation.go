@@ -38,6 +38,11 @@ type Store struct {
 	dirty bool
 }
 
+// NewMemory returns a store that is never saved.
+func NewMemory(limit int) *Store {
+	return &Store{max: limit, m: map[string]*Entry{}}
+}
+
 // Open loads the store from path. A missing file is an empty store.
 // limit caps how many domains are tracked; 0 means no limit.
 func Open(path string, limit int) (*Store, error) {
@@ -145,7 +150,7 @@ func (s *Store) evictClean() bool {
 // Save writes the store if it changed since the last save.
 func (s *Store) Save() error {
 	s.mu.Lock()
-	if !s.dirty {
+	if !s.dirty || s.path == "" {
 		s.mu.Unlock()
 		return nil
 	}

@@ -12,10 +12,11 @@ import (
 	"net/http/httptest"
 	"net/netip"
 	"net/textproto"
-	"slices"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/stefanpejcic/emailfilter/internal/filter"
 )
 
 func TestPublicAddr(t *testing.T) {
@@ -28,23 +29,6 @@ func TestPublicAddr(t *testing.T) {
 		if got := PublicAddr(netip.MustParseAddr(s)); got != want {
 			t.Errorf("PublicAddr(%s) = %v, want %v", s, got, want)
 		}
-	}
-}
-
-func TestGibberish(t *testing.T) {
-	if !Gibberish("xkcdqwrt") || Gibberish("john.smith") {
-		t.Fatal("gibberish detection is wrong")
-	}
-}
-
-func TestCandidates(t *testing.T) {
-	got := candidates("a.mail.example.co.uk")
-	want := []string{"a.mail.example.co.uk", "mail.example.co.uk", "example.co.uk", "co.uk"}
-	if !slices.Equal(got, want) {
-		t.Fatalf("candidates = %v", got)
-	}
-	if got := candidates("example.com"); !slices.Equal(got, []string{"example.com"}) {
-		t.Fatalf("candidates = %v", got)
 	}
 }
 
@@ -128,13 +112,13 @@ func TestSMTP(t *testing.T) {
 	ctx := context.Background()
 	hosts := []string{"127.0.0.1"}
 
-	if r := c.SMTP(ctx, hosts, "real@example.test"); r != (SMTPResult{Checked: true, Valid: true}) {
+	if r := c.SMTP(ctx, hosts, "real@example.test"); r != (filter.SMTPResult{Checked: true, Valid: true}) {
 		t.Errorf("existing mailbox: %+v", r)
 	}
-	if r := c.SMTP(ctx, hosts, "ghost@example.test"); r != (SMTPResult{Checked: true}) {
+	if r := c.SMTP(ctx, hosts, "ghost@example.test"); r != (filter.SMTPResult{Checked: true}) {
 		t.Errorf("missing mailbox: %+v", r)
 	}
-	if r := c.SMTP(ctx, hosts, "anyone@catchall.test"); r != (SMTPResult{Checked: true, CatchAll: true}) {
+	if r := c.SMTP(ctx, hosts, "anyone@catchall.test"); r != (filter.SMTPResult{Checked: true, CatchAll: true}) {
 		t.Errorf("catch-all: %+v", r)
 	}
 	if r := c.SMTP(ctx, hosts, "blocked@example.test"); r.Checked {

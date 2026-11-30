@@ -1,0 +1,16 @@
+<!--meta {"title": "Page not found", "description": "This page does not exist."} -->
+    <section class="section notfound">
+      <div class="wrap narrow">
+        <h1>Page not found</h1>
+        <p class="lede">The page you asked for is not here. It may have moved when the site was rebuilt.</p>
+        <p class="row-actions"><a class="btn" href="/">Go to the home page</a> <a class="btn btn-ghost" href="/docs/">Read the docs</a></p>
+      </div>
+    </section>
+    <script>
+      // the old site had a page per domain at /domain/name; it is one page now
+      (() => {
+        const base = document.documentElement.dataset.base || '/';
+        const m = location.pathname.slice(base.length - 1).match(/^\/domain\/([^/?#]+)\/?$/);
+        if (m) location.replace(`${base}domain/?name=${encodeURIComponent(decodeURIComponent(m[1]))}`);
+      })();
+    </script>

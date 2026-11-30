@@ -11,12 +11,12 @@ import (
 	"net"
 	"net/http"
 	"net/netip"
-	"regexp"
 	"sync"
 	"syscall"
 	"time"
 
 	"github.com/stefanpejcic/emailfilter/internal/cache"
+	"github.com/stefanpejcic/emailfilter/internal/filter"
 )
 
 // ErrBlockedAddress is returned when a host resolves to a private,
@@ -55,7 +55,7 @@ type Checker struct {
 	http   *http.Client
 
 	mx      *cache.TTL[string, []string]
-	smtp    *cache.TTL[string, SMTPResult]
+	smtp    *cache.TTL[string, filter.SMTPResult]
 	age     *cache.TTL[string, ageEntry]
 	whois   *cache.TTL[string, string]
 	smtpSem chan struct{}
@@ -99,7 +99,7 @@ func New(cfg Config) *Checker {
 	c := &Checker{
 		cfg:     cfg,
 		mx:      cache.New[string, []string](50_000),
-		smtp:    cache.New[string, SMTPResult](50_000),
+		smtp:    cache.New[string, filter.SMTPResult](50_000),
 		age:     cache.New[string, ageEntry](50_000),
 		whois:   cache.New[string, string](2_000),
 		smtpSem: make(chan struct{}, cfg.SMTPConcurrency),
@@ -169,11 +169,4 @@ func PublicAddr(a netip.Addr) bool {
 		}
 	}
 	return true
-}
-
-var gibberishRe = regexp.MustCompile(`(?i)[bcdfghjklmnpqrstvwxyz]{5,}`)
-
-// Gibberish reports whether the local part has five or more consonants in a row.
-func Gibberish(local string) bool {
-	return gibberishRe.MatchString(local)
 }

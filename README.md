@@ -20,7 +20,7 @@ Use it to keep fake and throwaway addresses out of sign-up forms, to clean a mai
 
 It runs as one container with no database. Lists are plain text files, settings are environment variables, and over 100,000 disposable email domains are included and updated daily.
 
-Documentation: [emailfilter.pejcic.rs/docs](https://emailfilter.pejcic.rs/docs)
+**[Try the live demo](https://stefanpejcic.github.io/EmailFilter/)**: the same Go code compiled to WebAssembly, running in your browser. The address never leaves the page; only the domain is looked up.
 
 ## Contents
 
@@ -329,6 +329,13 @@ go run ./cmd/emailfilter
 ```
 
 The code is in [`internal/`](internal): `checks` (MX, SMTP, RDAP and WHOIS), `lists`, `reputation`, `scores`, `filter` (the score), `httpapi` and `policy` (the Postfix policy service). It has one dependency outside the Go standard library, `golang.org/x/net/idna`. CI runs gofmt, go vet, golangci-lint, the tests with the race detector, govulncheck, a Trivy scan of the image and a smoke test of the container.
+
+The website, documentation and demo live in [`site/`](site): pages in `site/pages`, the documentation as Markdown in `site/docs`, and a small Go program that builds them and checks every link. `cmd/wasm` is EmailFilter compiled to WebAssembly for the demo, with MX records from DNS-over-HTTPS and the domain age from RDAP (`internal/webnet`); browsers cannot do the SMTP or WHOIS checks. Build and preview it with:
+
+```sh
+SITE_URL=http://localhost:8080/ ./scripts/build-site.sh
+python3 -m http.server -d _site 8080
+```
 
 EmailFilter follows [semantic versioning](https://semver.org). `VERSION` holds the next release.
 

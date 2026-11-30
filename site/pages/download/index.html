@@ -1,0 +1,59 @@
+<!--meta {"title": "Download", "description": "Install EmailFilter {{version}} with Docker Compose or docker run. Signed multi-arch images for amd64 and arm64 on GitHub Container Registry.", "nav": "download"} -->
+    <header class="page-head">
+      <div class="wrap">
+        <h1>Download EmailFilter</h1>
+        <p class="lede">Version {{version}}, released {{date}}. One container image for <code>linux/amd64</code> and <code>linux/arm64</code>, about 5 MB to download.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap grid-2">
+        <div>
+          <h2>Docker Compose</h2>
+          <p>The repository has a ready <code>docker-compose.yml</code> and <code>.env</code>, the lists, and the default scores.</p>
+<pre><code>git clone https://github.com/stefanpejcic/EmailFilter emailfilter
+cd emailfilter
+docker compose up -d</code></pre>
+          <p>EmailFilter now answers on <code>http://localhost:8000</code>, from this machine only. Set an API key before you open it to other machines:</p>
+<pre><code>echo "EMAILFILTER_API_KEY=$(openssl rand -hex 32)" >> .env
+docker compose up -d</code></pre>
+          <p><a href="/docs/installation/">Full installation guide</a></p>
+        </div>
+        <div>
+          <h2>docker run</h2>
+          <p>Without the repository, the image brings its own copy of the lists:</p>
+<pre><code>docker run -d --name emailfilter \
+  -p 127.0.0.1:8000:8000 \
+  -e EMAILFILTER_API_KEY="$(openssl rand -hex 32)" \
+  -e EMAILFILTER_DISPOSABLE_URL=https://stefanpejcic.github.io/disposable-email-domains/domains.txt \
+  ghcr.io/stefanpejcic/emailfilter:stable</code></pre>
+          <p>Changes to the lists and reputation are lost with the container unless you mount <code>/app/lists</code>, <code>/app/config</code> and <code>/app/data</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <h2>Image tags</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Tag</th><th scope="col">What it is</th></tr></thead>
+          <tbody>
+            <tr><td><code>{{version}}</code></td><td>This exact release. Use it in production.</td></tr>
+            <tr><td><code>stable</code></td><td>The latest release.</td></tr>
+            <tr><td><code>X.Y</code></td><td>The latest patch release of a minor version.</td></tr>
+          </tbody>
+        </table></div>
+        <h2>Check the signature</h2>
+        <p>Every image is signed with cosign in GitHub Actions and carries an SBOM and build provenance:</p>
+<pre><code>cosign verify ghcr.io/stefanpejcic/emailfilter:{{version}} \
+  --certificate-identity-regexp '^https://github.com/stefanpejcic/EmailFilter/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com</code></pre>
+        <h2>Requirements</h2>
+        <ul class="ticks">
+          <li>Docker with Docker Compose, on Linux, amd64 or arm64</li>
+          <li>Outgoing port 53 for DNS, 25 for the SMTP check, 443 for RDAP and 43 for WHOIS</li>
+          <li>About 25 MB of memory with the full disposable list loaded</li>
+        </ul>
+        <p>Release notes are on the <a href="/news/">news page</a> and on <a href="https://github.com/stefanpejcic/EmailFilter/releases">GitHub</a>. The Python version 1.x stays on the <a href="https://github.com/stefanpejcic/EmailFilter/tree/python">python branch</a>.</p>
+      </div>
+    </section>

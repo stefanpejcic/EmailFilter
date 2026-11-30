@@ -74,6 +74,27 @@ func Open(dir string) (*Store, error) {
 	return s, nil
 }
 
+// NewMemory returns a store with the given entries that is never saved,
+// for the browser demo. Changes stay in memory.
+func NewMemory(entries map[string][]string) *Store {
+	s := &Store{lists: make(map[string]*list, len(files))}
+	for _, name := range Names {
+		l := &list{items: map[string]struct{}{}}
+		for _, it := range entries[name] {
+			it = strings.TrimSpace(it)
+			if it == "" || it[0] == '#' {
+				continue
+			}
+			if v, err := normalize(name, it); err == nil {
+				l.items[v] = struct{}{}
+			}
+		}
+		s.lists[name] = l
+	}
+	s.rebuildKeywords()
+	return s
+}
+
 func load(name, path string) (*list, error) {
 	l := &list{path: path, items: map[string]struct{}{}}
 	f, err := os.Open(path)
@@ -280,6 +301,9 @@ func (s *Store) ReloadChanged() ([]string, error) {
 	s.mu.RLock()
 	for _, name := range Names {
 		l := s.lists[name]
+		if l.path == "" {
+			continue
+		}
 		fi, err := os.Stat(l.path)
 		switch {
 		case errors.Is(err, fs.ErrNotExist):
@@ -329,7 +353,11 @@ func (l *list) sorted() []string {
 }
 
 // write replaces the file atomically, so readers never see half a list.
+// A list without a file (NewMemory) is not saved.
 func (l *list) write() error {
+	if l.path == "" {
+		return nil
+	}
 	dir := filepath.Dir(l.path)
 	if err := os.MkdirAll(dir, 0o750); err != nil {
 		return err
