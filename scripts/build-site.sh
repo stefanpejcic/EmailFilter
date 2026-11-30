@@ -25,10 +25,13 @@ if ! curl -fsS --retry 3 -o "$out/rdap-dns.json" https://data.iana.org/rdap/dns.
   echo '{"services":[]}' > "$out/rdap-dns.json"
 fi
 # the generic list lives in its own repository; site/data has a copy for offline builds
-curl -fsS --retry 3 -o site/data/generic_domains.txt.new \
+if curl -fsS --retry 3 -o site/data/generic_domains.txt.new \
   https://raw.githubusercontent.com/stefanpejcic/generic-email-domains/main/list.txt \
-  && [ -s site/data/generic_domains.txt.new ] && mv site/data/generic_domains.txt.new site/data/generic_domains.txt \
-  || rm -f site/data/generic_domains.txt.new
+  && [ -s site/data/generic_domains.txt.new ]; then
+  mv site/data/generic_domains.txt.new site/data/generic_domains.txt
+else
+  rm -f site/data/generic_domains.txt.new
+fi
 
 # the pages and docs; this also checks every link
 (cd site && go run . -out "$out" -repo ..)
