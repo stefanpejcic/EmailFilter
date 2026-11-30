@@ -23,6 +23,9 @@ def verdict(tool, a):
         if st != 200 or not isinstance(b, dict): return 'error'
         return 'accept' if b.get('success') else 'reject'
     if tool == 'aftership':
+        raw = a.get('raw') or ''
+        # the API server answers bad syntax with plain text and a missing domain with HTTP 500
+        if 'syntax is invalid' in raw or 'does not exist' in raw: return 'reject'
         if st != 200 or not isinstance(b, dict): return 'error'
         ok = b.get('syntax', {}).get('valid') and b.get('has_mx_records') and not b.get('disposable') and b.get('reachable') != 'no'
         return 'accept' if ok else 'reject'

@@ -75,9 +75,35 @@ Email verification services see every address you send them. EmailFilter does th
 
 ## Benchmarks
 
+### EmailFilter and other open-source email validators
+
+**Smallest image, least memory, the fastest repeat checks, and the most labelled addresses judged right.**
+
+EmailFilter 2.0.1, [Reacher](https://github.com/reacherhq/check-if-email-exists) (backend image `latest`), [Truemail](https://github.com/truemail-rb/truemail-rack) (rack image `latest`, truemail 3.3.0) and [AfterShip email-verifier](https://github.com/AfterShip/email-verifier) 1.5.0 ran side by side on the same server, each with its default settings, and checked the same addresses. The best value in each row is in bold.
+
+| | EmailFilter 2.0.1 | Reacher | Truemail | AfterShip email-verifier |
+|---|---|---|---|---|
+| Image unpacked | **13.2 MB** | 999 MB | 103 MB | no official image¹ |
+| RAM at idle | **11.5 MB** | 47 MB | 29 MB | 16.5 MB |
+| RAM under load | **25 MB** | 615 MB peak | 51 MB peak | 33 MB |
+| Repeat checks, 10 at a time | **19,952 req/s**, p99 1.6 ms | 4.3 req/s, p99 12.5 s | 0.6 req/s, p99 31.9 s | 1,436 req/s, p99 11.5 ms |
+| First check of an address, median | 494 ms | 33 ms | 499 ms | **7 ms** |
+| Labelled addresses judged right | **40 of 40** | 38 of 40 | 33 of 40 | 38 of 40 |
+| SMTP mailbox check | yes | yes | yes | no² |
+| Catch-all detection | yes | yes | no | no² |
+| Domain age | yes | no | no | no |
+| Mail server integration | Postfix policy service | no | no | no |
+
+¹ Built from `cmd/apiserver` and run in a distroless image; the binary is 9.2 MB.
+² The library can check SMTP, but its API server does not turn it on.
+
+What each one got wrong: Reacher and AfterShip accepted both null MX domains (`example.com`, `example.org`), which take no mail. Truemail accepted 5 of the 10 disposable addresses, as it has no disposable list by default, and rejected two real domains whose mail servers did not answer its SMTP check. Reacher rejects addresses on disposable domains by reporting their syntax as invalid, which still counts as rejected here. AfterShip answers invalid syntax with a plain-text message and a domain that does not exist with HTTP 500; both count as rejected.
+
+Why the speeds differ so much: EmailFilter caches MX, SMTP and domain age answers, so a repeat check of an address is answered from memory. Reacher and Truemail ask the mail server again on every check, so their load test was kept to 100 checks to protect the server's IP address from blocklists, and their numbers mostly measure the remote mail servers. AfterShip skips SMTP and domain age, which is why its first check is the fastest; EmailFilter's first check waits for the registry's RDAP or WHOIS answer.
+
 ### EmailFilter 2.0 and the Python version 1.x
 
-**About 37 times smaller, about 23 times less memory, and thousands of times more checks per second once the network answers are cached.**
+**About 37 times smaller and about 23 times less memory than the Python version, with thousands of times more checks per second once the network answers are cached.**
 
 Both versions ran side by side on the same server with their default settings and checked the same addresses. The better value in each row is in bold.
 
@@ -92,7 +118,7 @@ Both versions ran side by side on the same server with their default settings an
 
 The Python version accepted 4 of the 10 disposable addresses (its disposable penalty was too weak to outweigh working mail servers), accepted both null MX domains and failed with an error on one domain that does not exist.
 
-How it was measured, on 30 November 2026: a shared 8-core VPS that also runs OpenPanel and other sites, so the numbers are a floor, not a lab result. Each version ran as one container: 2.0 from its published image with the fix from commit `1569c6b`, 1.x from the image its Dockerfile builds. The accuracy row checks 40 labelled addresses one at a time on fresh containers: 10 well-known disposable services, 3 domains that do not exist, 2 null MX domains, 5 invalid addresses and 20 `postmaster@` addresses of real domains (RFC 5321 requires them to exist). The disposable domains are on EmailFilter's own list, so that row favours EmailFilter. The load row sends 5,000 checks of the 20 real addresses, 10 at a time (only 100 to the Python version, which asks the mail server again on every check). The first check of an address waits for DNS, the mail server and the registry; four of the 40 mail servers did not answer and took the full 5 or 10 second SMTP timeout. The tool, the addresses and the raw answers are in [`bench`](bench).
+How both tables were measured, on 30 November 2026: a shared 8-core VPS that also runs OpenPanel and other sites, so the numbers are a floor, not a lab result. Each tool ran as one container with podman: EmailFilter 2.0.1 from its published image (measured with the fix that became 2.0.1), 1.x from the image its Dockerfile builds, the others from the images named above. The accuracy row checks 40 labelled addresses one at a time on fresh containers: 10 well-known disposable services, 3 domains that do not exist, 2 null MX domains, 5 invalid addresses and 20 `postmaster@` addresses of real domains (RFC 5321 requires them to exist). The disposable domains are on EmailFilter's own list, so that row favours EmailFilter. The load row sends 5,000 checks of the 20 real addresses, 10 at a time (only 100 to the Python version, Reacher and Truemail, which ask the mail server again on every check). The first check of an address waits for DNS, the mail server and the registry; four of the 40 mail servers did not answer and took the full 5 or 10 second SMTP timeout. The tool, the addresses and the raw answers are in [`bench`](bench).
 
 ## Quick start
 

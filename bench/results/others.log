@@ -1,0 +1,98 @@
+reacher_idle_mem 47.28MB 
+truemail_idle_mem 28.87MB 
+aftership_idle_mem 16.54MB 
+== reacher accuracy
+{
+  "concurrency": 1,
+  "failed": 0,
+  "max_ms": 7662.516,
+  "p50_ms": 33.345,
+  "p95_ms": 7543.065,
+  "p99_ms": 7662.516,
+  "req_per_s": 0.6985326929640908,
+  "requests": 40,
+  "seconds": 57.262888914,
+  "statuses": {
+    "200": 40
+  }
+}
+== truemail accuracy
+{
+  "concurrency": 1,
+  "failed": 0,
+  "max_ms": 7359.044,
+  "p50_ms": 499.119,
+  "p95_ms": 5794.564,
+  "p99_ms": 7359.044,
+  "req_per_s": 0.7339134498903643,
+  "requests": 40,
+  "seconds": 54.502339487,
+  "statuses": {
+    "200": 40
+  }
+}
+== aftership accuracy
+{
+  "concurrency": 1,
+  "failed": 3,
+  "max_ms": 40.24,
+  "p50_ms": 7.295,
+  "p95_ms": 40.076,
+  "p99_ms": 40.24,
+  "req_per_s": 127.24105252131788,
+  "requests": 40,
+  "seconds": 0.314363951,
+  "statuses": {
+    "200": 37,
+    "500": 3
+  }
+}
+== reacher load
+{
+  "concurrency": 10,
+  "failed": 0,
+  "max_ms": 12522.583,
+  "p50_ms": 1048.896,
+  "p95_ms": 7753.426,
+  "p99_ms": 12522.583,
+  "req_per_s": 4.33613268862133,
+  "requests": 100,
+  "seconds": 23.062024892,
+  "statuses": {
+    "200": 100
+  }
+}
+reacher_after_load_mem 209.3MB  peak 615350272
+== truemail load
+{
+  "concurrency": 10,
+  "failed": 0,
+  "max_ms": 31851.266,
+  "p50_ms": 17260.922,
+  "p95_ms": 31850.931,
+  "p99_ms": 31851.266,
+  "req_per_s": 0.5580766759303061,
+  "requests": 100,
+  "seconds": 179.1868471,
+  "statuses": {
+    "200": 100
+  }
+}
+truemail_after_load_mem 32.57MB  peak 50925568
+== aftership load
+{
+  "concurrency": 10,
+  "failed": 0,
+  "max_ms": 125.566,
+  "p50_ms": 6.588,
+  "p95_ms": 8.475,
+  "p99_ms": 11.542,
+  "req_per_s": 1435.4754642955384,
+  "requests": 5000,
+  "seconds": 3.483166466,
+  "statuses": {
+    "200": 5000
+  }
+}
+aftership_after_load_mem 33.09MB  peak n/a
+DONE

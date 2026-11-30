@@ -6,8 +6,19 @@ How the numbers in the main README were measured, so anyone can repeat them.
 - `addresses.txt` lists 40 labelled addresses and what a good validator should answer.
 - `load-real.txt` holds the 20 `postmaster@` addresses used for the load test.
 - `score.py` compares recorded answers with the labels.
-- `run-ours.sh` is the script that produced `results/ours.log`.
+- `run-ours.sh` and `run-others.sh` are the scripts that produced `results/ours.log` and `results/others.log`.
 - `results/` holds the raw answers (`acc-*.jsonl`) and logs.
+
+The other validators ran like this, all on `127.0.0.1`:
+
+```sh
+podman run -d -p 127.0.0.1:18102:8080 -e RCH__HELLO_NAME=your.host -e RCH__FROM_EMAIL=postmaster@your.domain reacherhq/backend:latest
+podman run -d -p 127.0.0.1:18103:9292 -e VERIFIER_EMAIL=postmaster@your.domain -e ACCESS_TOKENS=benchtoken truemail/truemail-rack:latest
+CGO_ENABLED=0 go build -o aftership-api github.com/AfterShip/email-verifier/cmd/apiserver@v1.5.0
+podman run -d -p 127.0.0.1:18104:8080 -v ./aftership-api:/aftership:ro --entrypoint /aftership gcr.io/distroless/static-debian13:nonroot
+```
+
+Score them with `python3 bench/score.py reacher|truemail|aftership answers.jsonl`.
 
 ## Running it
 
