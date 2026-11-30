@@ -1,1 +1,4 @@
-.github/
+/emailfilter
+/bin/
+/data/*
+!/data/.gitkeep

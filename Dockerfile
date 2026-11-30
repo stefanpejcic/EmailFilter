@@ -1,26 +1,25 @@
-FROM python:3.11-slim
+# SPDX-License-Identifier: MIT
 
-LABEL maintainer="Stefan Pejcic <stefan@pejcice.rs>"
-LABEL org.opencontainers.image.title="emailfilter API"
-LABEL org.opencontainers.image.description="Self-hosted and privacy-focused email verification API."
-LABEL org.opencontainers.image.version="1.0.0"
-LABEL org.opencontainers.image.authors="Stefan Pejcic <stefan@pejcice.rs>"
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS build
+ARG TARGETOS
+ARG TARGETARCH
+ARG VERSION=dev
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY cmd/ cmd/
+COPY internal/ internal/
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
+    go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/emailfilter ./cmd/emailfilter
+RUN mkdir -p /out/data
 
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
-
+FROM gcr.io/distroless/static-debian13:nonroot
 WORKDIR /app
-
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    && rm -rf /var/lib/apt/lists/*
-
-COPY requirements.txt .
-RUN pip install --upgrade pip
-RUN pip install -r requirements.txt
-
-COPY . .
-
+COPY --from=build /out/emailfilter /emailfilter
+COPY --from=build --chown=nonroot:nonroot /out/data/ /app/data/
+COPY --chown=nonroot:nonroot lists/ /app/lists/
+COPY --chown=nonroot:nonroot config/ /app/config/
+USER nonroot:nonroot
 EXPOSE 8000
-
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s CMD ["/emailfilter", "healthcheck"]
+ENTRYPOINT ["/emailfilter"]

@@ -3,7 +3,7 @@
     "mx_exists": 25,
     "new_domain": -10,
     "smtp_valid": 15,
-    "disposable": -25,
+    "disposable": -60,
     "blacklisted": -50,
     "whitelisted": 50,
     "gibberish": -5,

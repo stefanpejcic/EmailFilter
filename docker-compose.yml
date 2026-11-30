@@ -1,18 +1,27 @@
 services:
   emailfilter:
     container_name: emailfilter
+    image: ghcr.io/stefanpejcic/emailfilter:stable
     build: .
-    image: stefanpejcic/emailfilter:latest
+    restart: unless-stopped
+    # owner of ./lists, ./config and ./data on the host, so changes can be saved
+    user: "${EMAILFILTER_UID:-1000}:${EMAILFILTER_GID:-1000}"
+    env_file:
+      - path: .env
+        required: false
     ports:
       - "${EMAILFILTER_IP:-127.0.0.1}:${EMAILFILTER_PORT:-8000}:8000"
+      # Postfix / Proxmox Mail Gateway policy service, see README
+      # - "127.0.0.1:10040:10040"
     volumes:
-      - ./:/app
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro      
-    restart: unless-stopped
+      - ./lists:/app/lists
+      - ./config:/app/config
+      - ./data:/app/data
+    read_only: true
+    cap_drop:
+      - ALL
     security_opt:
       - no-new-privileges:true
-    mem_limit: ${EMAILFILTER_RAM:-1g}
+    mem_limit: ${EMAILFILTER_RAM:-256m}
     cpus: ${EMAILFILTER_CPU:-1.0}
-    pids_limit: 10000
-
+    pids_limit: 200

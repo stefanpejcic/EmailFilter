@@ -25,7 +25,6 @@ Out of scope:
 
 - Issues requiring physical access to the host
 - Security of third-party dependencies unrelated to EmailFilter's functionality
-- Rate limiting (caller's responsibility to implement)
 - Issues on unofficial forks or modified deployments
 
 ## Reporting a Vulnerability
@@ -51,7 +50,7 @@ If you run EmailFilter in production, consider the following:
 
 **Network exposure**
 
-EmailFilter binds to `localhost:8000` by default. Do not expose it publicly without authentication in front of it (nginx auth_basic, firewall rules, or VPN).
+The Docker Compose file publishes EmailFilter on `127.0.0.1:8000` only. Before making it reachable from other machines, set `EMAILFILTER_API_KEY` (create one with `openssl rand -hex 32`); every endpoint except `/healthz` then requires it in the `X-API-Key` header. Restricting the port to trusted networks is still recommended:
 
 ```nginx
 # Example: restrict to internal IPs only
@@ -79,20 +78,24 @@ EmailFilter performs DNS and SMTP outbound lookups based on user-supplied input.
 
 **Rate limiting**
 
-Add rate limiting at the reverse proxy level to prevent abuse:
+EmailFilter limits each client IP to `EMAILFILTER_RATE_LIMIT` requests per minute (120 by default). Behind a reverse proxy, set `EMAILFILTER_TRUST_PROXY` to the proxy's address so the limit applies to the real client and not to the proxy. You can also limit at the proxy:
 
 ```nginx
 limit_req_zone $binary_remote_addr zone=emailfilter:10m rate=10r/s;
 limit_req zone=emailfilter burst=20 nodelay;
 ```
 
-**Container user**
+**Outgoing connections**
 
-Ensure the container does not run as root. Verify with:
+The SMTP, RDAP and WHOIS checks refuse to connect to private, loopback, link-local and other non-public addresses, checked after DNS resolution, so a domain cannot point EmailFilter at your internal network.
 
-```bash
-docker exec emailfilter whoami
-```
+**Container**
+
+The image is distroless and runs as a non-root user. The Compose file also sets a read-only root filesystem, drops all capabilities and sets `no-new-privileges`.
+
+**Postfix policy service**
+
+The policy port (`EMAILFILTER_POLICY_LISTEN`) has no authentication, as Postfix does not send any. Bind it to localhost or a private network only.
 
 ## Disclosure Policy
 
