@@ -1,7 +1,7 @@
 Starting with 2.0.0, release notes are on the [GitHub releases page](https://github.com/stefanpejcic/EmailFilter/releases).
 
 ## 2.0.0
-- Rewritten in Go: one static binary in a distroless image, with no Python runtime or database.
+- Rewritten in Go: one static binary in a distroless image, with no database.
 - The API and the `/filter-email` response stay compatible; the response adds `catch_all`.
 - Whitelist, blacklist and score changes apply immediately, without a restart.
 - `EMAILFILTER_API_KEY`, per-IP rate limiting and protection against connecting to internal addresses.
@@ -10,9 +10,8 @@ Starting with 2.0.0, release notes are on the [GitHub releases page](https://git
 - Disposable, blacklist and whitelist entries also match subdomains.
 - A disposable address now costs 60 points instead of 25 or 30, so it is rejected even when its mailbox exists.
 - Built-in Postfix policy service for Postfix and Proxmox Mail Gateway.
-- Reputation is stored in `data/reputation.json` instead of SQLite. New endpoints `GET` and `DELETE /reputation/{domain}`.
+- Reputation is stored in `data/reputation.json`. New endpoints `GET` and `DELETE /reputation/{domain}`.
 - List files changed on disk (for example by `git pull`) are reloaded within a minute.
-- The Python version is kept on the `python` branch.
 
 
 ## 26.12.2025

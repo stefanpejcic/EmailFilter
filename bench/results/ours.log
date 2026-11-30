@@ -1,5 +1,4 @@
 ef2_idle_mem 11.45MB 
-ef1_idle_mem 264.7MB 
 == ef2 cold
 {
   "concurrency": 1,
@@ -32,20 +31,4 @@ ef1_idle_mem 264.7MB
   }
 }
 ef2_after_load_mem 24.94MB  peak n/a
-== ef1 load
-{
-  "concurrency": 10,
-  "failed": 0,
-  "max_ms": 5485.337,
-  "p50_ms": 1750.846,
-  "p95_ms": 3705.057,
-  "p99_ms": 5485.337,
-  "req_per_s": 5.40687192121355,
-  "requests": 100,
-  "seconds": 18.494982211,
-  "statuses": {
-    "200": 100
-  }
-}
-ef1_after_load_mem 295MB  peak 312717312
 DONE

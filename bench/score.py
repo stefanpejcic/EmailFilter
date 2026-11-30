@@ -12,7 +12,7 @@ for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'addre
 def verdict(tool, a):
     """accept, reject or error for one recorded answer"""
     b, st = a.get('body'), a.get('status')
-    if tool in ('emailfilter', 'emailfilter-v1'):
+    if tool == 'emailfilter':
         if st == 422: return 'reject'
         if st != 200 or not isinstance(b, dict): return 'error'
         return 'accept' if b.get('verdict') == 'accepted' else 'reject'

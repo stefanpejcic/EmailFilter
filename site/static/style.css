@@ -342,9 +342,11 @@ details p { color: var(--muted); margin: .6rem 0 0; }
 }
 @media (max-width: 420px) { .demo-btn { display: none; } }
 
-.page-head { padding: 3rem 0 2rem; border-bottom: 1px solid var(--border); background: var(--bg-alt); }
-.page-head h1 { margin: 0 0 .5rem; font-size: clamp(1.9rem, 4vw, 2.6rem); }
-.page-head .lede { margin: 0; }
+/* the same height and heading position on every inner page, as on golubmail.com */
+.page-head { display: grid; align-content: start; min-block-size: 11rem; padding-block: 2.5rem; border-bottom: 1px solid var(--border); background: var(--bg-alt); }
+@media (max-width: 640px) { .page-head { min-block-size: 17rem; } }
+.page-head h1 { margin: 0 0 .5em; font-size: clamp(1.9rem, 3.6vw, 2.6rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.08; }
+.page-head .lede, .page-head p { margin: 0; max-width: none; color: var(--muted); font-size: 1.1rem; }
 .h3 { font-size: 1.05rem; margin: 0 0 .35rem; }
 
 /* closing band above the footer */
@@ -389,7 +391,7 @@ details p { color: var(--muted); margin: .6rem 0 0; }
 
 /* footer */
 .foot { background: var(--bg-alt); font-size: .9rem; border-top: 1px solid var(--border); }
-.foot-grid { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 2rem; padding-block: 3rem 2rem; }
+.foot-grid { display: grid; grid-template-columns: 2fr repeat(5, 1fr); gap: 2rem; padding-block: 3rem 2rem; }
 .foot-about .brand img { inline-size: 24px; }
 .foot-about p { margin: .75rem 0 1rem; max-width: 22rem; color: var(--muted); }
 .foot nav { display: grid; align-content: start; gap: .45rem; }
@@ -588,3 +590,54 @@ a.b-stat:hover { background: var(--bg-alt); }
 .checks .check-detail { font-size: .84rem; }
 .points { font-size: .9rem; }
 .result-foot { padding: .7rem 1.2rem; }
+
+/* ---- comparison pages, as on golubmail.com ---- */
+.intro { margin: 0; max-width: 40rem; color: var(--muted); font-size: 1.05rem; }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3.5rem; align-items: start; }
+.split.even { grid-template-columns: 1fr 1fr; }
+@media (max-width: 860px) { .split, .split.even { grid-template-columns: 1fr; gap: 2rem; } }
+.app { display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; color: var(--text); font-weight: 600; }
+.app img, .app .initial { inline-size: 1.25rem; block-size: 1.25rem; border-radius: .3rem; flex: none; }
+/* other tools get a grey initial, so EmailFilter's mark is the only one in colour */
+.app .initial { display: grid; place-items: center; font-size: .72rem; font-weight: 700; color: var(--muted); background: var(--bg-alt); box-shadow: 0 0 0 1px var(--border); }
+.checklist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.checklist li { display: flex; gap: .75rem; padding: .95rem 1.2rem; color: var(--muted); }
+.checklist li + li { border-top: 1px solid var(--border); }
+.checklist li::before { content: '✓'; flex: none; color: var(--accent); font-weight: 700; }
+.checklist strong { color: var(--text); }
+table.compare { table-layout: fixed; }
+table.compare thead th:first-child { inline-size: 34%; }
+/* the EmailFilter column is tinted in the brand colour, top to bottom */
+table.compare th:nth-child(2), table.compare td:nth-child(2) { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+table.compare td:nth-child(2) { font-weight: 500; }
+.compare .yes::before, .compare .some::before, .compare .no::before { display: inline-block; inline-size: 1.1rem; font-weight: 700; }
+.compare .yes::before { content: '✓'; color: var(--ok); }
+.compare .some::before { content: '◐'; color: var(--muted); }
+.compare .no::before { content: '–'; color: var(--muted); }
+.compare .no { color: var(--muted); }
+td.best { font-weight: 700; }
+ol.steps { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+ol.steps li { position: relative; padding: .9rem 1.1rem .9rem 3.25rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--muted); counter-increment: step; }
+ol.steps li::before { content: counter(step); position: absolute; inset-inline-start: 1rem; inset-block-start: .85rem; display: grid; place-items: center; inline-size: 1.6rem; block-size: 1.6rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .85rem; }
+ol.steps strong { color: var(--text); }
+.bars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 2rem; }
+.bars figure { margin: 0; }
+.bars figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; font-weight: 600; }
+.bars figcaption span { font-weight: 400; font-size: .8rem; color: var(--muted); }
+.bars ul { display: grid; gap: .7rem; margin: 0; padding: 0; list-style: none; }
+.bars li { display: grid; grid-template-columns: 1fr auto; gap: .3rem .75rem; align-items: center; }
+.bars .bar { grid-column: 1 / -1; grid-row: 2; block-size: .5rem; border-radius: 999px; background: linear-gradient(to right, var(--muted) var(--v), var(--bg-alt) var(--v)); opacity: .55; }
+.bars li.us .bar { background: linear-gradient(to right, var(--accent) max(var(--v), .5rem), var(--bg-alt) max(var(--v), .5rem)); opacity: 1; }
+.bars b { font-weight: 500; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.bars li.us b { font-weight: 700; }
+@media (max-width: 900px) { .bars { grid-template-columns: 1fr; } }
+.alt-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.alt-cards a { display: grid; gap: .35rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); text-decoration: none; }
+.alt-cards a:hover { border-color: var(--accent); }
+.alt-cards span { color: var(--muted); font-size: .92rem; }
+@media (max-width: 760px) { .alt-cards { grid-template-columns: 1fr; } }
+
+/* the switch between the domain lists sits on the bottom line of the page head, centred */
+.tabs-line { display: flex; justify-content: center; align-items: flex-start; block-size: 0; position: relative; z-index: 1; }
+.tabs-line .tabs { margin: 0; transform: translateY(-50%); background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+.tabs-line .tabs a[aria-current="page"] { background: var(--accent); color: var(--accent-text); box-shadow: none; }

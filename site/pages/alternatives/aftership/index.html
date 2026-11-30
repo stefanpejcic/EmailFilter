@@ -1,0 +1,160 @@
+<!--meta {"title": "EmailFilter vs AfterShip email-verifier", "description": "An AfterShip email-verifier alternative: how EmailFilter and AfterShip email-verifier compare on accuracy, speed, memory and features, and how to switch.", "nav": "-"} -->
+    <header class="page-head">
+      <div class="wrap">
+        <h1>EmailFilter vs AfterShip</h1>
+        <p class="lede">A Go library for email verification, compared with EmailFilter on size, memory, speed, accuracy and features.</p>
+      </div>
+    </header>
+
+    <section class="b-stats" aria-label="EmailFilter compared with AfterShip email-verifier">
+      <div class="wrap b-stats-grid">
+        <div><strong>5 MB</strong><span>official image, signed</span></div>
+        <div><strong>1.4×</strong><span>less memory at idle</span></div>
+        <div><strong>+3</strong><span>checks on by default: SMTP, catch-all, domain age</span></div>
+        <div><strong>40 / 40</strong><span>addresses judged right, AfterShip 38</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split even">
+        <div>
+          <h2>Choose EmailFilter if</h2>
+          <ul class="checklist">
+            <li><span><strong>You want a service, not a library.</strong> Signed images for amd64 and arm64, an API key, rate limits and documentation.</span></li>
+            <li><span><strong>You want the mailbox checked.</strong> SMTP and catch-all detection are on by default; AfterShip's API server does not turn them on.</span></li>
+            <li><span><strong>New domains matter.</strong> EmailFilter reads the registration date from RDAP and WHOIS and scores new domains down.</span></li>
+            <li><span><strong>You filter mail too.</strong> The built-in Postfix policy service rejects bad senders in Postfix and Proxmox Mail Gateway.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Choose AfterShip email-verifier if</h2>
+          <ul class="checklist">
+            <li><span><strong>Your app is written in Go</strong> and you want the checks in process, as a library.</span></li>
+            <li><span><strong>You need typo suggestions</strong> such as gmial.com to gmail.com, free-provider and role-account flags, which the library offers.</span></li>
+            <li><span><strong>Speed of the first check is all that matters</strong> and you do not need the mailbox or domain age checked.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <h2>Measured side by side</h2>
+        <p class="intro">EmailFilter 2.0.1 and AfterShip email-verifier 1.5.0's API server, built from source, checking the same 40 addresses on the same server. Bars are drawn to scale.</p>
+        <div class="bars">
+            <figure>
+              <figcaption>Memory at idle <span>smaller is better</span></figcaption>
+              <ul>
+                <li class="us" style="--v: 69.7%"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span><span class="bar"></span><b>11.5 MB</b></li>
+                <li style="--v: 100.0%"><span class="app"><span class="initial" aria-hidden="true">A</span>AfterShip</span><span class="bar"></span><b>16.5 MB</b></li>
+              </ul>
+            </figure>
+            <figure>
+              <figcaption>Repeat checks per second <span>bigger is better</span></figcaption>
+              <ul>
+                <li class="us" style="--v: 100.0%"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span><span class="bar"></span><b>19,952</b></li>
+                <li style="--v: 7.2%"><span class="app"><span class="initial" aria-hidden="true">A</span>AfterShip</span><span class="bar"></span><b>1,436</b></li>
+              </ul>
+            </figure>
+            <figure>
+              <figcaption>Addresses judged right <span>bigger is better</span></figcaption>
+              <ul>
+                <li class="us" style="--v: 100.0%"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span><span class="bar"></span><b>40 of 40</b></li>
+                <li style="--v: 95.0%"><span class="app"><span class="initial" aria-hidden="true">A</span>AfterShip</span><span class="bar"></span><b>38 of 40</b></li>
+              </ul>
+            </figure>
+        </div>
+        <div class="table-wrap" style="margin-top: 2.5rem">
+          <table class="num">
+            <thead><tr><th scope="col"></th><th scope="col"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span></th><th scope="col"><span class="app"><span class="initial" aria-hidden="true">A</span>AfterShip email-verifier</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Image</th><td class="best">4.9 MB download, 13.2 MB unpacked</td><td>No official image; 9.2 MB binary</td></tr>
+              <tr><th scope="row">Memory at idle</th><td class="best">11.5 MB</td><td>16.5 MB</td></tr>
+              <tr><th scope="row">Memory under load</th><td class="best">25 MB</td><td>33 MB</td></tr>
+              <tr><th scope="row">Repeat checks, 10 at a time</th><td class="best">19,952 req/s, p99 1.6 ms</td><td>1,436 req/s, p99 11.5 ms</td></tr>
+              <tr><th scope="row">First check, all addresses, median</th><td>494 ms</td><td class="best">7 ms</td></tr>
+              <tr><th scope="row">Labelled addresses judged right</th><td class="best">40 of 40</td><td>38 of 40</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">AfterShip accepted <code>example.com</code> and <code>example.org</code>, which take no mail. Its API server answers invalid syntax with a plain-text message and a domain that does not exist with HTTP 500; both count as rejected here. Its first check is the fastest because it skips SMTP and domain age. Measured on 30 November 2026 on a shared 8-core server, each tool with its default settings. <a href="https://github.com/stefanpejcic/EmailFilter#benchmarks">Method, addresses and raw answers</a>. AfterShip is a trademark of its owners; this page is not affiliated with AfterShip.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Features</h2>
+        <p class="intro">What each one does out of the box, with its default settings.</p>
+        <div class="table-wrap" style="margin-top: 1.5rem">
+          <table class="compare">
+            <thead><tr><th scope="col"></th><th scope="col"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span></th><th scope="col"><span class="app"><span class="initial" aria-hidden="true">A</span>AfterShip email-verifier</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Disposable domains</th><td class="yes">Yes, 109k, subdomains included</td><td class="yes">Yes, built in</td></tr>
+              <tr><th scope="row">MX records</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Null MX (domains that take no mail)</th><td class="yes">Rejected</td><td class="no">Accepted</td></tr>
+              <tr><th scope="row">SMTP mailbox check</th><td class="yes">On</td><td class="some">In the library, off in the API server</td></tr>
+              <tr><th scope="row">Catch-all detection</th><td class="yes">On</td><td class="some">In the library, off in the API server</td></tr>
+              <tr><th scope="row">Domain age (RDAP and WHOIS)</th><td class="yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">Typo suggestions</th><td class="no">No</td><td class="some">Optional</td></tr>
+              <tr><th scope="row">Free provider and role account flags</th><td class="no">No</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Your own whitelist and blacklist</th><td class="yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">A score from 0 to 100 and a verdict</th><td class="yes">Yes</td><td class="no">Fields only</td></tr>
+              <tr><th scope="row">Postfix policy service</th><td class="yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">Official container image</th><td class="yes">Yes</td><td class="no">No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <h2>How they are built</h2>
+        <div class="table-wrap" style="margin-top: 1.5rem">
+          <table class="compare">
+            <thead><tr><th scope="col"></th><th scope="col"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span></th><th scope="col"><span class="app"><span class="initial" aria-hidden="true">A</span>AfterShip email-verifier</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Written in</th><td>Go</td><td>Go</td></tr>
+              <tr><th scope="row">Runs as</th><td>One container</td><td>A library; an example API server you build</td></tr>
+              <tr><th scope="row">Database</th><td>None</td><td>None</td></tr>
+              <tr><th scope="row">Caches answers</th><td>Yes: MX, SMTP and domain age</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split even">
+        <div>
+          <h2>Switching from AfterShip email-verifier</h2>
+          <p class="intro">Both answer over HTTP with JSON, so switching means changing one request and one field in your code. You can run both side by side while you compare.</p>
+        </div>
+        <ol class="steps">
+          <li><strong>Start EmailFilter</strong> next to it with <code>docker compose up -d</code>. <a href="/docs/installation/">Installation</a></li>
+          <li><strong>Send the same addresses</strong> to <code>POST /filter-email</code> with <code>{"email": "…"}</code> instead of <code>GET /v1/{email}/verification</code>.</li>
+          <li><strong>Read <code>verdict</code></strong>, or the fields you used before: <code>disposable</code>, <code>mx_exists</code> and <code>smtp_valid</code> carry the same meaning.</li>
+          <li><strong>Keep the library</strong> for typo suggestions if you use them; the two work fine together.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap narrow">
+        <h2>Questions</h2>
+        <details><summary>Is EmailFilter a replacement for the AfterShip library?</summary><p>For a service your apps call over HTTP, yes. If you embed the library in a Go program and want no network hop, keep the library.</p></details>
+        <details><summary>Why is AfterShip's first check so much faster?</summary><p>Its API server does not check the mailbox over SMTP or look up the domain age, which are the slow parts. With those off, EmailFilter answers lists-only checks just as fast.</p></details>
+        <details><summary>Does EmailFilter suggest corrections for typos?</summary><p>Not yet. It rejects domains without mail servers, which catches most typos such as gmial.com.</p></details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Other comparisons</h2>
+        <div class="alt-cards">
+          <a href="/alternatives/reacher/"><strong>EmailFilter vs Reacher</strong><span>The best-known open-source email verifier, in Rust.</span></a>
+          <a href="/alternatives/truemail/"><strong>EmailFilter vs Truemail</strong><span>A Ruby email validator with a small HTTP server.</span></a>
+          <a href="https://github.com/stefanpejcic/EmailFilter#benchmarks"><strong>All benchmarks</strong><span>Every tool in one table, with the method.</span></a>
+        </div>
+      </div>
+    </section>

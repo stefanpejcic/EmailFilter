@@ -8,7 +8,7 @@ EmailFilter is a self-hosted email validation API. You send it an email address 
 
 - [Installation](Installation): run EmailFilter with Docker Compose in a few minutes.
 - [Configuration](Configuration): every setting, with its default.
-- [Updating](Updating): new releases, and moving from the Python version.
+- [Updating](Updating): new releases and image tags.
 
 ## Using the API
 

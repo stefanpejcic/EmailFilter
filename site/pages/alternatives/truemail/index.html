@@ -1,0 +1,158 @@
+<!--meta {"title": "EmailFilter vs Truemail", "description": "A Truemail alternative: how EmailFilter and Truemail compare on image size, memory, speed, accuracy and features, and how to switch.", "nav": "-"} -->
+    <header class="page-head">
+      <div class="wrap">
+        <h1>EmailFilter vs Truemail</h1>
+        <p class="lede">A configurable Ruby email validator, compared with EmailFilter on size, memory, speed, accuracy and features.</p>
+      </div>
+    </header>
+
+    <section class="b-stats" aria-label="EmailFilter compared with Truemail">
+      <div class="wrap b-stats-grid">
+        <div><strong>7.8×</strong><span>smaller image</span></div>
+        <div><strong>2.5×</strong><span>less memory at idle</span></div>
+        <div><strong>5 / 5</strong><span>more disposable addresses caught</span></div>
+        <div><strong>40 / 40</strong><span>addresses judged right, Truemail 33</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split even">
+        <div>
+          <h2>Choose EmailFilter if</h2>
+          <ul class="checklist">
+            <li><span><strong>Disposable addresses are the problem.</strong> EmailFilter ships 109,000 disposable domains, updated daily; Truemail has no list by default.</span></li>
+            <li><span><strong>You want one answer.</strong> A score from 0 to 100 and a verdict, from many signals, instead of a pass or fail from one validation type.</span></li>
+            <li><span><strong>You check the same addresses often.</strong> Answers are cached, so repeat checks take under 2 ms instead of a new SMTP session each time.</span></li>
+            <li><span><strong>You filter mail too.</strong> The built-in Postfix policy service rejects bad senders in Postfix and Proxmox Mail Gateway.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Choose Truemail if</h2>
+          <ul class="checklist">
+            <li><span><strong>Your app is written in Ruby.</strong> Truemail is a gem you can call in process, without an HTTP hop.</span></li>
+            <li><span><strong>You want to choose the validation per domain</strong>, regex, MX or SMTP, with Truemail's detailed configuration.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <h2>Measured side by side</h2>
+        <p class="intro">EmailFilter 2.0.1 and the Truemail rack image (truemail 3.3.0) checking the same 40 addresses on the same server. Bars are drawn to scale.</p>
+        <div class="bars">
+            <figure>
+              <figcaption>Image unpacked <span>smaller is better</span></figcaption>
+              <ul>
+                <li class="us" style="--v: 12.8%"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span><span class="bar"></span><b>13.2 MB</b></li>
+                <li style="--v: 100.0%"><span class="app"><span class="initial" aria-hidden="true">T</span>Truemail</span><span class="bar"></span><b>103 MB</b></li>
+              </ul>
+            </figure>
+            <figure>
+              <figcaption>Memory at idle <span>smaller is better</span></figcaption>
+              <ul>
+                <li class="us" style="--v: 39.7%"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span><span class="bar"></span><b>11.5 MB</b></li>
+                <li style="--v: 100.0%"><span class="app"><span class="initial" aria-hidden="true">T</span>Truemail</span><span class="bar"></span><b>29 MB</b></li>
+              </ul>
+            </figure>
+            <figure>
+              <figcaption>Addresses judged right <span>bigger is better</span></figcaption>
+              <ul>
+                <li class="us" style="--v: 100.0%"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span><span class="bar"></span><b>40 of 40</b></li>
+                <li style="--v: 82.5%"><span class="app"><span class="initial" aria-hidden="true">T</span>Truemail</span><span class="bar"></span><b>33 of 40</b></li>
+              </ul>
+            </figure>
+        </div>
+        <div class="table-wrap" style="margin-top: 2.5rem">
+          <table class="num">
+            <thead><tr><th scope="col"></th><th scope="col"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span></th><th scope="col"><span class="app"><span class="initial" aria-hidden="true">T</span>Truemail</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Image unpacked</th><td class="best">13.2 MB</td><td>103 MB</td></tr>
+              <tr><th scope="row">Memory at idle</th><td class="best">11.5 MB</td><td>29 MB</td></tr>
+              <tr><th scope="row">Memory under load</th><td class="best">25 MB</td><td>51 MB peak</td></tr>
+              <tr><th scope="row">Repeat checks, 10 at a time</th><td class="best">19,952 req/s, p99 1.6 ms</td><td>0.6 req/s, p99 31.9 s</td></tr>
+              <tr><th scope="row">First check, real addresses, median</th><td class="best">1,310 ms</td><td>1,635 ms</td></tr>
+              <tr><th scope="row">Labelled addresses judged right</th><td class="best">40 of 40</td><td>33 of 40</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Truemail accepted 5 of the 10 disposable addresses and rejected two real domains whose mail servers did not answer its SMTP check. Measured on 30 November 2026 on a shared 8-core server, each tool with its default settings. <a href="https://github.com/stefanpejcic/EmailFilter#benchmarks">Method, addresses and raw answers</a>. Truemail is a trademark of its owners; this page is not affiliated with the Truemail project.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Features</h2>
+        <p class="intro">What each one does out of the box, with its default settings.</p>
+        <div class="table-wrap" style="margin-top: 1.5rem">
+          <table class="compare">
+            <thead><tr><th scope="col"></th><th scope="col"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span></th><th scope="col"><span class="app"><span class="initial" aria-hidden="true">T</span>Truemail</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Disposable domains</th><td class="yes">Yes, 109k, subdomains included</td><td class="no">No list by default</td></tr>
+              <tr><th scope="row">MX records</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Null MX (domains that take no mail)</th><td class="yes">Rejected</td><td class="yes">Rejected</td></tr>
+              <tr><th scope="row">SMTP mailbox check</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Catch-all detection</th><td class="yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">Domain age (RDAP and WHOIS)</th><td class="yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">Whitelist and blacklist</th><td class="yes">Domains, through the API</td><td class="yes">Emails and domains, in the configuration</td></tr>
+              <tr><th scope="row">Spam keywords and reputation</th><td class="yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">A score from 0 to 100 and a verdict</th><td class="yes">Yes</td><td class="some">Success or failure</td></tr>
+              <tr><th scope="row">Postfix policy service</th><td class="yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">Use inside a Ruby app</th><td class="no">No</td><td class="yes">Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <h2>How they are built</h2>
+        <div class="table-wrap" style="margin-top: 1.5rem">
+          <table class="compare">
+            <thead><tr><th scope="col"></th><th scope="col"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span></th><th scope="col"><span class="app"><span class="initial" aria-hidden="true">T</span>Truemail</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Written in</th><td>Go</td><td>Ruby</td></tr>
+              <tr><th scope="row">Runs as</th><td>One container</td><td>A Ruby gem, or one container with Truemail rack</td></tr>
+              <tr><th scope="row">Database</th><td>None</td><td>None</td></tr>
+              <tr><th scope="row">Caches answers</th><td>Yes: MX, SMTP and domain age</td><td>No: every check asks again</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split even">
+        <div>
+          <h2>Switching from Truemail</h2>
+          <p class="intro">Both answer over HTTP with JSON, so switching means changing one request and one field in your code. You can run both side by side while you compare.</p>
+        </div>
+        <ol class="steps">
+          <li><strong>Start EmailFilter</strong> next to it with <code>docker compose up -d</code>. <a href="/docs/installation/">Installation</a></li>
+          <li><strong>Send the same addresses</strong> to <code>POST /filter-email</code> with <code>{"email": "…"}</code> instead of <code>GET /?email=…</code> with an <code>Authorization</code> token; EmailFilter takes <code>X-API-Key</code>.</li>
+          <li><strong>Read <code>verdict</code></strong> where you read <code>success</code>.</li>
+          <li><strong>Move your lists</strong>: add whitelisted and blacklisted domains with <code>POST /whitelist</code> and <code>POST /blacklist</code>. <a href="/docs/lists/">Domain lists</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap narrow">
+        <h2>Questions</h2>
+        <details><summary>Does Truemail detect disposable email addresses?</summary><p>Not out of the box: its default validation checks syntax, MX and SMTP. You can blacklist domains in its configuration. EmailFilter ships and updates a list of 109,000.</p></details>
+        <details><summary>Why was Truemail so slow in the load test?</summary><p>It runs a full SMTP session on every check and keeps no cache, so its speed depends on the remote mail servers. EmailFilter answers repeat checks from memory.</p></details>
+        <details><summary>Can I keep using Truemail inside my Ruby app?</summary><p>Yes. EmailFilter is an HTTP service you can call from Ruby too; see the <a href="/docs/examples/">code examples</a> for the request.</p></details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Other comparisons</h2>
+        <div class="alt-cards">
+          <a href="/alternatives/reacher/"><strong>EmailFilter vs Reacher</strong><span>The best-known open-source email verifier, in Rust.</span></a>
+          <a href="/alternatives/aftership/"><strong>EmailFilter vs AfterShip email-verifier</strong><span>A Go library for email verification.</span></a>
+          <a href="https://github.com/stefanpejcic/EmailFilter#benchmarks"><strong>All benchmarks</strong><span>Every tool in one table, with the method.</span></a>
+        </div>
+      </div>
+    </section>

@@ -33,7 +33,7 @@ It runs as one container with no database. Lists are plain text files, settings 
 - [API reference](#api-reference)
 - [Configuration](#configuration)
 - [Mail server integration](#mail-server-integration): [Postfix](#postfix), [Proxmox Mail Gateway](#proxmox-mail-gateway), [Exim](#exim)
-- [Updating](#updating) and [moving from the Python version](#moving-from-the-python-version)
+- [Updating](#updating)
 - [Troubleshooting](#troubleshooting)
 - [Development](#development)
 - [FAQ](#faq)
@@ -101,24 +101,7 @@ What each one got wrong: Reacher and AfterShip accepted both null MX domains (`e
 
 Why the speeds differ so much: EmailFilter caches MX, SMTP and domain age answers, so a repeat check of an address is answered from memory. Reacher and Truemail ask the mail server again on every check, so their load test was kept to 100 checks to protect the server's IP address from blocklists, and their numbers mostly measure the remote mail servers. AfterShip skips SMTP and domain age, which is why its first check is the fastest; EmailFilter's first check waits for the registry's RDAP or WHOIS answer.
 
-### EmailFilter 2.0 and the Python version 1.x
-
-**About 37 times smaller and about 23 times less memory than the Python version, with thousands of times more checks per second once the network answers are cached.**
-
-Both versions ran side by side on the same server with their default settings and checked the same addresses. The better value in each row is in bold.
-
-| | EmailFilter 2.0 (Go) | EmailFilter 1.x (Python) |
-|---|---|---|
-| Image unpacked | **13.2 MB** | 489 MB |
-| RAM at idle | **11.5 MB** | 265 MB |
-| RAM after the load test | **25 MB** | 313 MB peak |
-| Repeat checks, 10 at a time | **19,952 req/s**, 0.4 ms median, 1.6 ms p99 | 5.4 req/s, 1,751 ms median, 5,485 ms p99 |
-| First check of an address, median | **494 ms** | 778 ms |
-| Labelled addresses judged right | **40 of 40** | 33 of 40 |
-
-The Python version accepted 4 of the 10 disposable addresses (its disposable penalty was too weak to outweigh working mail servers), accepted both null MX domains and failed with an error on one domain that does not exist.
-
-How both tables were measured, on 30 November 2026: a shared 8-core VPS that also runs OpenPanel and other sites, so the numbers are a floor, not a lab result. Each tool ran as one container with podman: EmailFilter 2.0.1 from its published image (measured with the fix that became 2.0.1), 1.x from the image its Dockerfile builds, the others from the images named above. The accuracy row checks 40 labelled addresses one at a time on fresh containers: 10 well-known disposable services, 3 domains that do not exist, 2 null MX domains, 5 invalid addresses and 20 `postmaster@` addresses of real domains (RFC 5321 requires them to exist). The disposable domains are on EmailFilter's own list, so that row favours EmailFilter. The load row sends 5,000 checks of the 20 real addresses, 10 at a time (only 100 to the Python version, Reacher and Truemail, which ask the mail server again on every check). The first check of an address waits for DNS, the mail server and the registry; four of the 40 mail servers did not answer and took the full 5 or 10 second SMTP timeout. The tool, the addresses and the raw answers are in [`bench`](bench).
+How it was measured, on 30 November 2026: a shared 8-core VPS that also runs OpenPanel and other sites, so the numbers are a floor, not a lab result. Each tool ran as one container with podman: EmailFilter 2.0.1 from its published image (measured with the fix that became 2.0.1), the others from the images named above. The accuracy row checks 40 labelled addresses one at a time on fresh containers: 10 well-known disposable services, 3 domains that do not exist, 2 null MX domains, 5 invalid addresses and 20 `postmaster@` addresses of real domains (RFC 5321 requires them to exist). The disposable domains are on EmailFilter's own list, so that row favours EmailFilter. The load row sends 5,000 checks of the 20 real addresses, 10 at a time (only 100 to Reacher and Truemail, which ask the mail server again on every check). The first check of an address waits for DNS, the mail server and the registry; four of the 40 mail servers did not answer and took the full 5 or 10 second SMTP timeout. The tool, the addresses and the raw answers are in [`bench`](bench).
 
 ## Quick start
 
@@ -343,24 +326,6 @@ docker compose up -d
 
 Images are published to `ghcr.io/stefanpejcic/emailfilter` for `linux/amd64` and `linux/arm64`, signed with cosign, with an SBOM and build provenance. The tag `stable` follows the latest release; pin an exact version such as `2.0.0` in production. `GET /healthz` reports the running version.
 
-### Moving from the Python version
-
-Version 2.0 is a rewrite in Go. The endpoints and the `/filter-email` response are the same, so existing integrations keep working. The Python version stays on the [`python` branch](https://github.com/stefanpejcic/EmailFilter/tree/python).
-
-What changed:
-
-- The image is `ghcr.io/stefanpejcic/emailfilter`; `git pull` brings the new `docker-compose.yml`.
-- An unknown domain age is no longer counted as a new domain: `domain_age_in_days` is `null` and `new_domain` is `false`.
-- `smtp_valid` is `false` for catch-all servers, and the response has a new `catch_all` field.
-- Score changes apply immediately instead of after a restart.
-- Reputation moves from `reputation.db` (SQLite) to `data/reputation.json`. To keep it, export it before updating:
-
-  ```sh
-  sqlite3 -json reputation.db \
-    "SELECT domain, total_checks AS checks, user_marked_spam AS spam FROM domain_reputation" \
-    | jq 'map({key: .domain, value: {checks, spam}}) | from_entries' > data/reputation.json
-  ```
-
 ## Troubleshooting
 
 - **`smtp_valid` is always `false`.** Most cloud and home networks block outgoing port 25. Test with `telnet gmail-smtp-in.l.google.com 25`. If it is blocked, set `EMAILFILTER_SMTP_CHECK=false` and the score relies on the other checks. Large providers also refuse checks from servers without reverse DNS, so set `EMAILFILTER_SMTP_HELO` to a name that matches it.
@@ -416,9 +381,6 @@ For the checks it does, yes, and it runs on your own server with no per-check fe
 
 **Does it need a database?**
 No. Lists are text files and reputation is a JSON file.
-
-**Where is the Python version?**
-On the [`python` branch](https://github.com/stefanpejcic/EmailFilter/tree/python). Version 2.0 replaced it with Go, with the same API.
 
 ## License
 

@@ -700,13 +700,13 @@ func (s *site) domainLists() error {
 		{
 			slug: "disposable-email-domains", file: filepath.Join(s.repo, "lists", "disposable_domains.txt"),
 			name: "disposable", title: "Disposable email domains",
-			lede:   "Temporary, throwaway and burner email domains. EmailFilter flags addresses on these domains, and on their subdomains, as disposable. The list is updated every day.",
+			lede:   "Temporary and throwaway email domains, updated every day. Their subdomains are flagged too.",
 			source: "https://github.com/stefanpejcic/disposable-email-domains",
 		},
 		{
 			slug: "generic-email-domains", file: filepath.Join(s.src, "data", "generic_domains.txt"),
 			name: "generic", title: "Generic email domains",
-			lede:   "Domains of large free email providers such as Gmail, Outlook and Yahoo. Addresses on them are long-lived personal mailboxes, not company addresses.",
+			lede:   "Large free email providers such as Gmail, Outlook and Yahoo: long-lived personal mailboxes rather than company addresses.",
 			source: "https://github.com/stefanpejcic/generic-email-domains",
 		},
 	}
@@ -757,8 +757,8 @@ func (s *site) domainListPage(l domainList, all []domainList, domains, chunk []s
 	}
 	first := (n-1)*domainsPage + 1
 	fmt.Fprintf(&b, `<header class="page-head"><div class="wrap"><h1>%s</h1><p class="lede">%s</p></div></header>
+<div class="tabs-line"><nav class="tabs" aria-label="Domain lists">%s</nav></div>
 <div class="section"><div class="wrap">
-<nav class="tabs" aria-label="Domain lists">%s</nav>
 <div class="domain-tools">
 <form class="domain-search" data-domain-search data-list="/lists/%s_domains.txt" role="search">
 <label class="sr-only" for="domain-q">Check a domain</label>

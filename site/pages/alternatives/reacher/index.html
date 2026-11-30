@@ -1,0 +1,162 @@
+<!--meta {"title": "EmailFilter vs Reacher", "description": "A lighter Reacher alternative: how EmailFilter and Reacher compare on image size, memory, speed, accuracy and features, and how to switch.", "nav": "-"} -->
+    <header class="page-head">
+      <div class="wrap">
+        <h1>EmailFilter vs Reacher</h1>
+        <p class="lede">The best-known open-source email verifier, compared with EmailFilter on size, memory, speed, accuracy and features.</p>
+      </div>
+    </header>
+
+    <section class="b-stats" aria-label="EmailFilter compared with Reacher">
+      <div class="wrap b-stats-grid">
+        <div><strong>75×</strong><span>smaller image</span></div>
+        <div><strong>4×</strong><span>less memory at idle</span></div>
+        <div><strong>24×</strong><span>less memory under load</span></div>
+        <div><strong>40 / 40</strong><span>addresses judged right, Reacher 38</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split even">
+        <div>
+          <h2>Choose EmailFilter if</h2>
+          <ul class="checklist">
+            <li><span><strong>You want little to run.</strong> One 5 MB container with no browser inside, about 12 MB of memory at idle.</span></li>
+            <li><span><strong>You filter mail as well as sign-ups.</strong> The built-in Postfix policy service rejects bad senders in Postfix and Proxmox Mail Gateway.</span></li>
+            <li><span><strong>You want your own rules.</strong> Whitelist, blacklist, spam keywords, domain age and weights you can change through the API.</span></li>
+            <li><span><strong>You check the same addresses often.</strong> MX, SMTP and domain age answers are cached, so repeat checks take under 2 ms.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Choose Reacher if</h2>
+          <ul class="checklist">
+            <li><span><strong>Mailboxes at Yahoo, Hotmail and similar matter most.</strong> Reacher can verify them through a headless browser and provider APIs, which is why its image carries Chromium.</span></li>
+            <li><span><strong>You verify large lists in bulk</strong> and want Reacher's worker queue.</span></li>
+            <li><span><strong>You want a hosted service</strong> with the same engine, which Reacher's authors sell.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <h2>Measured side by side</h2>
+        <p class="intro">EmailFilter 2.0.1 and Reacher's backend image checking the same 40 addresses on the same server. Bars are drawn to scale.</p>
+        <div class="bars">
+            <figure>
+              <figcaption>Image unpacked <span>smaller is better</span></figcaption>
+              <ul>
+                <li class="us" style="--v: 1.5%"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span><span class="bar"></span><b>13.2 MB</b></li>
+                <li style="--v: 100.0%"><span class="app"><span class="initial" aria-hidden="true">R</span>Reacher</span><span class="bar"></span><b>999 MB</b></li>
+              </ul>
+            </figure>
+            <figure>
+              <figcaption>Memory at idle <span>smaller is better</span></figcaption>
+              <ul>
+                <li class="us" style="--v: 24.5%"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span><span class="bar"></span><b>11.5 MB</b></li>
+                <li style="--v: 100.0%"><span class="app"><span class="initial" aria-hidden="true">R</span>Reacher</span><span class="bar"></span><b>47 MB</b></li>
+              </ul>
+            </figure>
+            <figure>
+              <figcaption>Memory under load <span>smaller is better</span></figcaption>
+              <ul>
+                <li class="us" style="--v: 4.1%"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span><span class="bar"></span><b>25 MB</b></li>
+                <li style="--v: 100.0%"><span class="app"><span class="initial" aria-hidden="true">R</span>Reacher</span><span class="bar"></span><b>615 MB</b></li>
+              </ul>
+            </figure>
+        </div>
+        <div class="table-wrap" style="margin-top: 2.5rem">
+          <table class="num">
+            <thead><tr><th scope="col"></th><th scope="col"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span></th><th scope="col"><span class="app"><span class="initial" aria-hidden="true">R</span>Reacher</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Image unpacked</th><td class="best">13.2 MB</td><td>999 MB</td></tr>
+              <tr><th scope="row">Memory at idle</th><td class="best">11.5 MB</td><td>47 MB</td></tr>
+              <tr><th scope="row">Memory under load</th><td class="best">25 MB</td><td>615 MB peak</td></tr>
+              <tr><th scope="row">Repeat checks, 10 at a time</th><td class="best">19,952 req/s, p99 1.6 ms</td><td>4.3 req/s, p99 12.5 s</td></tr>
+              <tr><th scope="row">First check, real addresses, median</th><td class="best">1,310 ms</td><td>1,537 ms</td></tr>
+              <tr><th scope="row">Labelled addresses judged right</th><td class="best">40 of 40</td><td>38 of 40</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Reacher and AfterShip ran into the same trap: both accepted <code>example.com</code> and <code>example.org</code>, which publish a null MX record to say they take no mail. Reacher rejects addresses on disposable domains by reporting their syntax as invalid; that counts as rejected here. Measured on 30 November 2026 on a shared 8-core server, each tool with its default settings. <a href="https://github.com/stefanpejcic/EmailFilter#benchmarks">Method, addresses and raw answers</a>. Reacher is a trademark of its owners; this page is not affiliated with the Reacher project.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Features</h2>
+        <p class="intro">What each one does out of the box, with its default settings.</p>
+        <div class="table-wrap" style="margin-top: 1.5rem">
+          <table class="compare">
+            <thead><tr><th scope="col"></th><th scope="col"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span></th><th scope="col"><span class="app"><span class="initial" aria-hidden="true">R</span>Reacher</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Disposable domains</th><td class="yes">Yes, 109k, subdomains included</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">MX records</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Null MX (domains that take no mail)</th><td class="yes">Rejected</td><td class="no">Accepted</td></tr>
+              <tr><th scope="row">SMTP mailbox check</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Catch-all detection</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Headless browser checks for some providers</th><td class="no">No</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Domain age (RDAP and WHOIS)</th><td class="yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">Role accounts like info@</th><td class="no">No</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Your own whitelist and blacklist</th><td class="yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">Spam keywords and reputation</th><td class="yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">A score from 0 to 100 and a verdict</th><td class="yes">Yes</td><td class="some">Reachable: safe, risky, invalid, unknown</td></tr>
+              <tr><th scope="row">Postfix policy service</th><td class="yes">Yes</td><td class="no">No</td></tr>
+              <tr><th scope="row">Browser demo</th><td class="yes">Yes</td><td class="no">No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <h2>How they are built</h2>
+        <div class="table-wrap" style="margin-top: 1.5rem">
+          <table class="compare">
+            <thead><tr><th scope="col"></th><th scope="col"><span class="app"><img src="/favicon.svg" alt="" width="20" height="20">EmailFilter</span></th><th scope="col"><span class="app"><span class="initial" aria-hidden="true">R</span>Reacher</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Written in</th><td>Go</td><td>Rust</td></tr>
+              <tr><th scope="row">Runs as</th><td>One container, no browser</td><td>One container with Chromium</td></tr>
+              <tr><th scope="row">Database</th><td>None</td><td>None for single checks; a queue for bulk</td></tr>
+              <tr><th scope="row">Caches answers</th><td>Yes: MX, SMTP and domain age</td><td>No: every check asks again</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split even">
+        <div>
+          <h2>Switching from Reacher</h2>
+          <p class="intro">Both answer over HTTP with JSON, so switching means changing one request and one field in your code. You can run both side by side while you compare.</p>
+        </div>
+        <ol class="steps">
+          <li><strong>Start EmailFilter</strong> next to it with <code>docker compose up -d</code>. <a href="/docs/installation/">Installation</a></li>
+          <li><strong>Send the same addresses</strong> to <code>POST /filter-email</code> with <code>{"email": "…"}</code> instead of <code>/v0/check_email</code> with <code>{"to_email": "…"}</code>.</li>
+          <li><strong>Read <code>verdict</code></strong> (<code>accepted</code> or <code>rejected</code>) where you read <code>is_reachable</code>, or use <code>score</code> for finer rules.</li>
+          <li><strong>Set your weights</strong> if you want disposable or role-like addresses scored differently. <a href="/docs/scoring/">Scoring</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap narrow">
+        <h2>Questions</h2>
+        <details><summary>Is EmailFilter a drop-in replacement for Reacher?</summary><p>For the everyday checks, yes: one HTTP call per address with a JSON answer. The request and field names differ, and Reacher's headless browser checks have no counterpart.</p></details>
+        <details><summary>Why is Reacher's image so much bigger?</summary><p>It ships Chromium and ChromeDriver to verify mailboxes at providers that block SMTP checks. EmailFilter does not, so it fits in 5 MB.</p></details>
+        <details><summary>Why is EmailFilter faster on repeat checks?</summary><p>It caches the mail server, mailbox and domain age answers. Reacher asks the mail server again on every check, which is slower and puts more load on the remote servers.</p></details>
+        <details><summary>Can I run both?</summary><p>Yes. Both are stateless HTTP services; run them on different ports and compare their answers on your own addresses.</p></details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Other comparisons</h2>
+        <div class="alt-cards">
+          <a href="/alternatives/truemail/"><strong>EmailFilter vs Truemail</strong><span>A Ruby email validator with a small HTTP server.</span></a>
+          <a href="/alternatives/aftership/"><strong>EmailFilter vs AfterShip email-verifier</strong><span>A Go library for email verification.</span></a>
+          <a href="https://github.com/stefanpejcic/EmailFilter#benchmarks"><strong>All benchmarks</strong><span>Every tool in one table, with the method.</span></a>
+        </div>
+      </div>
+    </section>
