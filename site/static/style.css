@@ -506,7 +506,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
 /* features: a card per check, with a small picture of the address, the field it sets and what it does to the verdict */
 .fcards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
-.fcard { grid-column: span 2; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+.fcard { grid-column: span 2; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .fcard.s3 { grid-column: span 3; }
 .fviz { display: grid; place-items: center; min-height: 13.5rem; padding: 1.5rem 1.25rem; background: var(--bg-alt); border-bottom: 1px solid var(--border); }
 .fviz-box { display: grid; gap: .5rem; inline-size: min(100%, 21rem); font-size: .875rem; }
@@ -647,7 +647,7 @@ ol.steps strong { color: var(--text); }
 .steps-head h2 { margin-top: .25rem; }
 .steps-head .section-lede { margin-bottom: 0; }
 .howto { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.howto li { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); overflow: hidden; padding-bottom: 1.4rem; }
+.howto li { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; padding-bottom: 1.4rem; }
 .howto-viz { display: grid; place-items: center; min-height: 11rem; padding: 1.5rem 1.25rem; margin-bottom: 1.1rem; background: var(--bg-alt); border-bottom: 1px solid var(--border); }
 .howto-num { display: grid; place-items: center; inline-size: 1.7rem; block-size: 1.7rem; margin: 0 1.4rem .6rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .85rem; }
 .howto h3 { margin: 0 1.4rem .4rem; font-size: 1.15rem; }
@@ -702,3 +702,44 @@ ol.steps strong { color: var(--text); }
 .bulk-table td.num { font-variant-numeric: tabular-nums; }
 .bulk-table td.why { color: var(--muted); }
 .bulk-table .pill { display: inline-block; }
+
+/* home: feature cards with a small piece of interface each, as on golubmail.com */
+.b-section { padding-block: 6rem; }
+.b-section h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.035em; max-inline-size: 22ch; }
+.b-sub { color: var(--muted); font-size: 1.1rem; max-inline-size: 52rem; margin: 0 0 3rem; }
+.b-mark { --c: #00add8; background: linear-gradient(var(--c), var(--c)) 0 100% / 100% .12em no-repeat; padding-bottom: .04em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.b-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.b-card { --c: #00add8; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
+a.b-card { color: inherit; text-decoration: none; }
+.b-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgb(0 0 0 / .08); }
+.b-card:nth-child(5n + 2) { --c: #34d399; }
+.b-card:nth-child(5n + 3) { --c: #a78bfa; }
+.b-card:nth-child(5n + 4) { --c: #f97316; }
+.b-card:nth-child(5n + 5) { --c: #facc15; }
+/* on hover a card gets a line in one of the colours of the band above the header, like the menu */
+.b-card::after { content: ''; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 3px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.b-card:hover::after { transform: scaleX(1); }
+.b-card h3 { font-size: 1.15rem; margin: 0; }
+.b-card p { margin: 0; color: var(--muted); }
+.b-ui { display: grid; gap: .5rem; min-block-size: 9.5rem; align-content: center; padding: 1rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--bg); font-size: .85rem; }
+.b-muted { color: var(--muted); }
+.b-mono { font-family: var(--mono); font-size: .8rem; }
+.b-row { display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: center; }
+.b-row > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b-search { display: flex; align-items: center; gap: .5rem; padding: .45rem .7rem; border-radius: 8px; background: var(--bg-alt); border: 1px solid var(--border); overflow-wrap: anywhere; }
+.b-sig, .b-bad { display: flex; align-items: center; gap: .5rem; padding: .45rem .7rem; border-radius: 8px; font-weight: 500; overflow-wrap: anywhere; }
+.b-sig { background: var(--ok-soft); color: var(--ok); }
+.b-bad { background: var(--bad-soft); color: var(--bad); }
+.b-notice { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .5rem .75rem; border-radius: 8px; background: var(--warn-soft); color: var(--warn); font-weight: 500; }
+.b-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.b-chip { display: inline-flex; align-items: center; padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--border); font-family: var(--mono); font-size: .78rem; }
+.b-chip.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, transparent); background: var(--bad-soft); }
+.b-pri { display: grid; place-items: center; min-inline-size: 1.6rem; padding: 0 .3rem; border-radius: 6px; background: var(--bg-alt); color: var(--muted); font-variant-numeric: tabular-nums; font-size: .78rem; }
+.b-tag { padding: .05rem .45rem; border-radius: 6px; font-size: .72rem; font-weight: 700; text-transform: uppercase; }
+.b-tag.ok { background: var(--ok-soft); color: var(--ok); }
+.b-tag.bad { background: var(--bad-soft); color: var(--bad); }
+.b-meter { block-size: .45rem; border-radius: 999px; background: var(--bg-alt); overflow: hidden; }
+.b-meter span { display: block; block-size: 100%; background: var(--bad); border-radius: inherit; }
+@media (max-width: 1000px) { .b-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .b-cards { grid-template-columns: 1fr; } .b-section { padding-block: 4rem; } }
+@media (prefers-reduced-motion: reduce) { .b-card, .b-card::after { transition: none; } }

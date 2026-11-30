@@ -103,16 +103,91 @@
       </div>
     </section>
 
-    <section class="section alt" id="features">
+    <section class="b-section" id="features">
       <div class="wrap">
-        <h2>What it checks</h2>
-        <div class="features">
-          <article><h3>Disposable email detection</h3><p><span data-count>{{disposable-count}}</span> throwaway and temporary email domains, updated every day, subdomains included.</p></article>
-          <article><h3>Mail servers</h3><p>MX lookup in priority order. Domains with no mail servers, or a null MX, cannot receive email.</p></article>
-          <article><h3>Mailbox check over SMTP</h3><p>Asks the domain's mail server whether the mailbox exists, without sending mail, and recognises catch-all servers. Self-hosted only.</p></article>
-          <article><h3>Domain age</h3><p>Registration date from RDAP, with WHOIS as a fallback on the server. Brand-new domains are a common sign of abuse.</p></article>
-          <article><h3>Gibberish and spam words</h3><p>Flags local parts like <code>xkcdqwrt</code> and words such as <code>lottery</code> or <code>winner</code>, from a list you control.</p></article>
-          <article><h3>Your lists and reputation</h3><p>Whitelist and blacklist domains, and let spam reports lower a domain's score over time.</p></article>
+        <h2>Everything worth knowing about an address.</h2>
+        <p class="b-sub">Nine checks in one API call, each adding or taking away points. The address itself <span class="b-mark" style="--c: #34d399">never leaves your server</span>.</p>
+        <div class="b-cards">
+          <a class="b-card" href="/disposable-email-domains/">
+            <div class="b-ui" aria-hidden="true">
+              <div class="b-search b-mono">test@mailinator.com</div>
+              <div class="b-bad"><svg class="icon" viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg>Disposable email domain</div>
+              <div class="b-muted">On a list of {{disposable-count}}, updated daily</div>
+            </div>
+            <h3>Disposable domains</h3>
+            <p>Throwaway and temporary email services are caught, and so are their subdomains, so <code>eu.mailinator.com</code> gets no free pass.</p>
+          </a>
+          <a class="b-card" href="/docs/checks/#mail-servers">
+            <div class="b-ui" aria-hidden="true">
+              <div class="b-row"><span class="b-pri">5</span><span>gmail-smtp-in.l.google.com</span><span class="b-muted">MX</span></div>
+              <div class="b-row"><span class="b-pri">10</span><span>alt1.gmail-smtp-in.l.google.com</span><span class="b-muted">MX</span></div>
+              <div class="b-row"><span class="b-pri">0</span><span>example.com takes no mail</span><span class="b-muted">null MX</span></div>
+            </div>
+            <h3>Mail servers</h3>
+            <p>Domains without MX records, or with a null MX, cannot receive email and are rejected at once.</p>
+          </a>
+          <a class="b-card" href="/docs/checks/#smtp-mailbox-check">
+            <div class="b-ui" aria-hidden="true">
+              <div class="b-row b-mono"><span class="b-muted">C</span><span>RCPT TO:&lt;anna@example.com&gt;</span><span></span></div>
+              <div class="b-row b-mono"><span class="b-muted">S</span><span>250 2.1.5 OK</span><span></span></div>
+              <div class="b-sig"><svg class="icon" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg>Mailbox exists, no mail sent</div>
+            </div>
+            <h3>The mailbox itself</h3>
+            <p>The domain's mail server is asked whether it would take mail for the address, then left before anything is sent.</p>
+          </a>
+          <a class="b-card" href="/docs/checks/#smtp-mailbox-check">
+            <div class="b-ui" aria-hidden="true">
+              <div class="b-row b-mono"><span class="b-muted">C</span><span>RCPT TO:&lt;x7q2@catch-all.example&gt;</span><span></span></div>
+              <div class="b-row b-mono"><span class="b-muted">S</span><span>250 OK</span><span></span></div>
+              <div class="b-notice"><span>Catch-all server</span><span class="b-muted">proves nothing</span></div>
+            </div>
+            <h3>Catch-all servers</h3>
+            <p>A server that accepts a random address accepts everything, so its yes earns no points.</p>
+          </a>
+          <a class="b-card" href="/docs/checks/#domain-age">
+            <div class="b-ui" aria-hidden="true">
+              <div class="b-row"><span></span><span>new-shop.example</span><span class="b-muted">RDAP</span></div>
+              <div class="b-bad"><svg class="icon" viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg>Registered 3 days ago</div>
+              <div class="b-muted">WHOIS for TLDs without RDAP</div>
+            </div>
+            <h3>Domain age</h3>
+            <p>Domains registered days ago are a common sign of abuse. An unknown date is never held against an address.</p>
+          </a>
+          <a class="b-card" href="/docs/checks/#syntax">
+            <div class="b-ui" aria-hidden="true">
+              <div class="b-search b-mono">ime@pošta.rs</div>
+              <div class="b-sig"><svg class="icon" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg>ime@xn--pota-h6a.rs</div>
+              <div class="b-bad"><svg class="icon" viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg>john..doe@gmail.com</div>
+            </div>
+            <h3>Syntax, done right</h3>
+            <p>Parsed the way mail servers read addresses, with internationalized domains and Unicode names supported.</p>
+          </a>
+          <a class="b-card" href="/docs/checks/#gibberish">
+            <div class="b-ui" aria-hidden="true">
+              <div class="b-chips"><span class="b-chip bad">xkcdqwrt@</span><span class="b-chip bad">lottery.winner@</span><span class="b-chip">anna.kovac@</span></div>
+              <div class="b-muted">Keyboard mashing and spam words score lower</div>
+            </div>
+            <h3>Gibberish and spam words</h3>
+            <p>Names typed by smashing keys, and words from your own spam keyword list, take points off.</p>
+          </a>
+          <a class="b-card" href="/docs/lists/#whitelist-and-blacklist">
+            <div class="b-ui" aria-hidden="true">
+              <div class="b-row"><span class="b-tag ok">whitelist</span><span>partner.example</span><span class="b-muted">+10</span></div>
+              <div class="b-row"><span class="b-tag bad">blacklist</span><span>spammer.example</span><span class="b-muted">−40</span></div>
+              <div class="b-muted">Saved at once, no restart</div>
+            </div>
+            <h3>Your own lists</h3>
+            <p>Trust or block whole domains through the API. Changes are saved to text files and apply to the next check.</p>
+          </a>
+          <a class="b-card" href="/docs/checks/#reputation">
+            <div class="b-ui" aria-hidden="true">
+              <div class="b-row"><span></span><span>reported.example</span><span class="b-muted">5 of 10 checks</span></div>
+              <div class="b-meter"><span style="width: 50%"></span></div>
+              <div class="b-bad"><svg class="icon" viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg>−25 points from spam reports</div>
+            </div>
+            <h3>Reputation</h3>
+            <p>Your apps report spam with one call, and a domain's share of reports lowers its score for every later check.</p>
+          </a>
         </div>
       </div>
     </section>
