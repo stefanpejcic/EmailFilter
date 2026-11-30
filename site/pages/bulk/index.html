@@ -1,0 +1,75 @@
+<!--meta {"title": "Check a list of email addresses", "description": "Paste or upload a list of email addresses and check them all in your browser: disposable, invalid and dead addresses out, a clean list to download.", "nav": "-"} -->
+    <header class="page-head">
+      <div class="wrap">
+        <h1>Check a list of email addresses</h1>
+        <p class="lede">Paste a list or drop a CSV file, and get back the addresses worth keeping. Every check runs in your browser.</p>
+      </div>
+    </header>
+
+    <section class="section bulk">
+      <div class="wrap">
+        <div class="bulk-input" id="bulk-input">
+          <div class="bulk-drop" id="bulk-drop">
+            <label class="sr-only" for="bulk-text">Email addresses</label>
+            <textarea id="bulk-text" spellcheck="false" placeholder="One address per line, or paste a whole CSV: the addresses are picked out of it.&#10;&#10;anna@example.com&#10;test@mailinator.com&#10;john.smith@gmail.com"></textarea>
+            <div class="bulk-drop-hint" aria-hidden="true">Drop the file to read it</div>
+          </div>
+          <div class="bulk-actions">
+            <label class="btn btn-ghost" for="bulk-file">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10.5V2.5M4.75 5.75 8 2.5l3.25 3.25M2.5 10.5v2a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-2"/></svg>
+              Open a CSV or TXT file
+            </label>
+            <input id="bulk-file" type="file" accept=".csv,.txt,text/csv,text/plain" hidden>
+            <span class="bulk-count muted" id="bulk-count">No addresses yet</span>
+            <button class="btn" id="bulk-start" type="button" disabled>Loading…</button>
+          </div>
+          <p class="fine">Up to 1,000 addresses at a time; duplicates are checked once. The addresses never leave this page: only their domains are looked up, at Cloudflare DNS and the domains' registries. Browsers cannot ask mail servers whether a mailbox exists, so that check needs <a href="/download/">your own server</a>.</p>
+        </div>
+
+        <div class="bulk-run" id="bulk-run" hidden>
+          <div class="bulk-progress">
+            <div class="bulk-progress-text"><strong id="bulk-status">Checking…</strong><span id="bulk-pct">0%</span></div>
+            <div class="bulk-bar"><span id="bulk-bar"></span></div>
+          </div>
+
+          <div class="bulk-summary" id="bulk-summary">
+            <button type="button" class="sum" data-filter="all"><strong data-count="all">0</strong><span>Checked</span></button>
+            <button type="button" class="sum ok" data-filter="accepted"><strong data-count="accepted">0</strong><span>Accepted</span></button>
+            <button type="button" class="sum bad" data-filter="rejected"><strong data-count="rejected">0</strong><span>Rejected</span></button>
+            <button type="button" class="sum bad" data-filter="disposable"><strong data-count="disposable">0</strong><span>Disposable</span></button>
+            <button type="button" class="sum bad" data-filter="nomail"><strong data-count="nomail">0</strong><span>No mail servers</span></button>
+            <button type="button" class="sum bad" data-filter="invalid"><strong data-count="invalid">0</strong><span>Invalid</span></button>
+          </div>
+
+          <div class="bulk-tools">
+            <span class="muted" id="bulk-showing"></span>
+            <div class="bulk-downloads">
+              <button class="btn btn-small" type="button" data-download="accepted" disabled>Download accepted</button>
+              <button class="btn btn-ghost btn-small" type="button" data-download="rejected" disabled>Download rejected</button>
+              <button class="btn btn-ghost btn-small" type="button" data-download="all" disabled>Download all with reasons</button>
+              <button class="btn btn-ghost btn-small" type="button" id="bulk-again">Check another list</button>
+            </div>
+          </div>
+
+          <div class="table-wrap bulk-table">
+            <table>
+              <thead><tr><th scope="col">Address</th><th scope="col">Verdict</th><th scope="col">Score</th><th scope="col">Why</th></tr></thead>
+              <tbody id="bulk-rows"></tbody>
+            </table>
+          </div>
+        </div>
+        <p id="bulk-error" class="error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap narrow">
+        <h2>Questions</h2>
+        <details><summary>Is my list uploaded anywhere?</summary><p>No. The file is read by this page and the checks run in your browser, in EmailFilter compiled to WebAssembly. Only the domains are looked up: their mail servers at Cloudflare DNS-over-HTTPS and their registration date at each domain's registry.</p></details>
+        <details><summary>Why are some addresses at real providers not marked as existing?</summary><p>Whether a mailbox exists only the domain's mail server can say, over SMTP, and browsers cannot open SMTP connections. A <a href="/download/">self-hosted EmailFilter</a> does that check, and also asks WHOIS for domains whose registry has no RDAP.</p></details>
+        <details><summary>How do I check more than 1,000 addresses?</summary><p>Run EmailFilter on your own server and send the addresses to its API; it has no limit of its own, and repeated domains are answered from its cache. See the <a href="/docs/examples/">code examples</a>.</p></details>
+        <details><summary>What is in the downloaded files?</summary><p>CSV files with one address per line. "Download all with reasons" adds the verdict, the score and the main reason for each address, ready to open in a spreadsheet.</p></details>
+      </div>
+    </section>
+    <script src="/wasm_exec.js" defer></script>
+    <script src="/bulk.js" defer></script>
