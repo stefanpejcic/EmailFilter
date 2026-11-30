@@ -103,4 +103,4 @@ func EmailAllowed(ctx context.Context, email string) bool {
 
 ## Using the score yourself
 
-The verdict uses `EMAILFILTER_ACCEPT_SCORE` (60). You can also read `score` and the individual fields and make your own rules, for example asking for email confirmation when the score is between 40 and 60 instead of rejecting. See [API reference](API) for every field.
+The verdict uses `EMAILFILTER_ACCEPT_SCORE` (60). You can also read `score` and the individual fields and make your own rules, for example asking for email confirmation when the score is between 40 and 60 instead of rejecting. When the answer has a `skipped` field, the verdict was already certain and the score counts only the checks that ran; treat such addresses as rejected. See [API reference](API) for every field.

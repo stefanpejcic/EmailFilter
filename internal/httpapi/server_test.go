@@ -154,12 +154,12 @@ func TestScores(t *testing.T) {
 	if code != 422 {
 		t.Fatalf("non-integer: %d", code)
 	}
-	code, _ = do(t, s, call{method: "POST", path: "/scores", body: `{"base": 0}`})
+	code, _ = do(t, s, call{method: "POST", path: "/scores", body: `{"base": 45}`})
 	if code != 200 {
 		t.Fatalf("set: %d", code)
 	}
 	_, out = do(t, s, call{method: "POST", path: "/filter-email", body: `{"email":"a@example.com"}`})
-	if out["score"] != 40.0 {
+	if out["score"] != 85.0 {
 		t.Fatalf("new weights not applied: %v", out)
 	}
 }

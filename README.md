@@ -193,6 +193,7 @@ curl -X POST http://localhost:8000/filter-email \
 | `spam_keywords` | The local part contains a word from `lists/spam_keywords.txt`. |
 | `reputation_penalty` | Points taken off for spam reports about the domain. |
 | `score`, `verdict` | The score from 0 to 100, and `accepted` when it is at least `EMAILFILTER_ACCEPT_SCORE` (60). |
+| `skipped` | Network checks left out because they could no longer change the verdict, such as `["mx", "smtp", "domain_age"]` for a disposable domain. Only present when something was skipped; the score then counts only the checks that ran. |
 
 An address that is not valid syntax gets HTTP 422 with a `detail` message.
 

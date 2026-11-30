@@ -105,6 +105,13 @@ func run(cfg config.Config, log *slog.Logger) error {
 	}
 
 	var wg sync.WaitGroup
+	if cfg.AgeCheck {
+		wg.Go(func() {
+			warmCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
+			defer cancel()
+			chk.Warm(warmCtx)
+		})
+	}
 	wg.Go(func() {
 		rep.Run(ctx, 30*time.Second, func(err error) { log.Error("saving reputation failed", "err", err) })
 	})

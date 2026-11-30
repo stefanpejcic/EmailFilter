@@ -38,6 +38,12 @@ var (
 	errNoWhoisSrv = errors.New("no WHOIS server for this TLD")
 )
 
+// Warm fetches the RDAP bootstrap file, so the first domain age lookup
+// does not wait for it. Errors are retried on the next lookup.
+func (c *Checker) Warm(ctx context.Context) {
+	_, _ = c.rdapBase(ctx, "com")
+}
+
 // DomainAge returns when the domain was registered. ok is false when the
 // date could not be found; that is not counted against the domain.
 func (c *Checker) DomainAge(ctx context.Context, domain string) (created time.Time, ok bool) {

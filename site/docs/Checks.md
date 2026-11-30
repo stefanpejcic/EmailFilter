@@ -4,6 +4,10 @@
 
 Every address goes through the same checks. The list checks are instant; the network checks run at the same time and are limited by `EMAILFILTER_CHECK_TIMEOUT` (10 seconds by default). Results of the network checks are cached, so the same domain is fast the second time.
 
+## Checks that cannot change the verdict are skipped
+
+Before each network step, EmailFilter works out the best score the address could still reach with your weights. When even that is below `EMAILFILTER_ACCEPT_SCORE`, the remaining network checks are skipped and listed in the `skipped` field. A disposable domain (50 − 60, plus at most 20 + 20) is rejected without any network check; a domain without mail servers is rejected without the SMTP check or the domain age. The verdict is the same as with every check run, it just comes back at once, and no mail server is probed for nothing. The score then counts only the checks that ran.
+
 ## Syntax
 
 The address needs one `@`, a local part of at most 64 characters and a domain of at least two labels. Quoted local parts and IP-address domains are refused, as are special-use names such as `localhost`, `.local`, `.test` and `.invalid`. Internationalized domains are converted to punycode (`pošta.rs` becomes `xn--pota-h6a.rs`), and Unicode local parts are allowed. An address that fails gets HTTP 422 and no score.

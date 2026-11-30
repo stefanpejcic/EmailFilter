@@ -8,7 +8,6 @@ import (
 	"context"
 	"log/slog"
 	"regexp"
-	"sync"
 	"time"
 
 	"github.com/stefanpejcic/emailfilter/internal/email"
@@ -86,6 +85,10 @@ type Result struct {
 	ReputationPenalty int      `json:"reputation_penalty"`
 	Score             int      `json:"score"`
 	Verdict           string   `json:"verdict"`
+	// Skipped lists network checks left out because they could no longer
+	// change the verdict: "mx", "smtp" or "domain_age". The score then
+	// counts only the checks that ran.
+	Skipped []string `json:"skipped,omitempty"`
 }
 
 // Verdicts.
@@ -95,6 +98,12 @@ const (
 )
 
 // Check scores one address.
+//
+// The network checks only run while they can still change the verdict:
+// when even their best outcome cannot lift the score to AcceptScore, as
+// for a disposable domain or one without mail servers, they are skipped
+// and listed in Result.Skipped. That keeps rejected addresses fast and
+// spares remote mail servers pointless probes.
 func (f *Filter) Check(ctx context.Context, a email.Address) Result {
 	if f.opt.Timeout > 0 {
 		var cancel context.CancelFunc
@@ -111,56 +120,102 @@ func (f *Filter) Check(ctx context.Context, a email.Address) Result {
 		SpamKeywords: f.lists.ContainsKeyword(a.Local),
 		Gibberish:    Gibberish(a.Local),
 	}
-
-	var (
-		wg      sync.WaitGroup
-		hosts   []string
-		smtp    SMTPResult
-		created time.Time
-		known   bool
-	)
-	wg.Go(func() {
-		var err error
-		hosts, err = f.net.MX(ctx, d)
-		if err != nil {
-			f.log.Debug("MX lookup failed", "domain", d, "err", err)
-			return
-		}
-		if len(hosts) > 0 && f.opt.SMTPCheck {
-			smtp = f.net.SMTP(ctx, hosts, a.String())
-		}
-	})
-	if f.opt.AgeCheck {
-		wg.Go(func() { created, known = f.net.DomainAge(ctx, d) })
-	}
-	wg.Wait()
-
-	r.MXRecords = hosts
-	r.MXExists = len(hosts) > 0
-	r.SMTPValid = smtp.Valid
-	r.CatchAll = smtp.CatchAll
-	if known {
-		days := max(0, int(time.Since(created)/(24*time.Hour)))
-		r.DomainAgeDays = &days
-		r.NewDomain = days < f.opt.NewDomainDays
-	}
-
 	w := f.scores.Get()
 	r.ReputationPenalty = int(float64(w["reputation"]) * f.rep.Check(d, f.opt.RecordChecks))
 
-	score := w["base"] + r.ReputationPenalty
+	// the score from what is known without the network
+	known := w["base"] + r.ReputationPenalty
 	for _, c := range []struct {
 		on  bool
 		key string
 	}{
 		{r.Gibberish, "gibberish"},
-		{r.MXExists, "mx_exists"},
-		{r.SMTPValid, "smtp_valid"},
 		{r.Whitelisted, "whitelisted"},
-		{r.NewDomain, "new_domain"},
 		{r.Disposable, "disposable"},
 		{r.Blacklisted, "blacklisted"},
 		{r.SpamKeywords, "spam_keywords"},
+	} {
+		if c.on {
+			known += w[c.key]
+		}
+	}
+	gain := func(key string) int { return max(0, w[key]) }
+	possible := func(score int) bool { return min(100, score) >= f.opt.AcceptScore }
+
+	var (
+		hosts   []string
+		smtp    SMTPResult
+		created time.Time
+		dated   bool
+	)
+	smtpBest, ageBest := 0, 0
+	if f.opt.SMTPCheck {
+		smtpBest = gain("smtp_valid")
+	}
+	if f.opt.AgeCheck {
+		ageBest = gain("new_domain")
+	}
+	if !possible(known + gain("mx_exists") + smtpBest + ageBest) {
+		r.Skipped = f.networkChecks()
+	} else {
+		netCtx, stop := context.WithCancel(ctx)
+		defer stop()
+		ageDone := make(chan struct{})
+		if f.opt.AgeCheck {
+			go func() {
+				defer close(ageDone)
+				created, dated = f.net.DomainAge(netCtx, d)
+			}()
+		} else {
+			close(ageDone)
+		}
+		var err error
+		hosts, err = f.net.MX(netCtx, d)
+		if err != nil {
+			f.log.Debug("MX lookup failed", "domain", d, "err", err)
+		}
+		mx := 0
+		if len(hosts) > 0 {
+			mx = w["mx_exists"]
+		} else {
+			smtpBest = 0 // no mail server to ask
+		}
+		if !possible(known + mx + smtpBest + ageBest) {
+			if len(hosts) > 0 && f.opt.SMTPCheck {
+				r.Skipped = append(r.Skipped, "smtp")
+			}
+			select {
+			case <-ageDone:
+			default:
+				stop()
+				<-ageDone
+				dated = false
+				r.Skipped = append(r.Skipped, "domain_age")
+			}
+		} else if len(hosts) > 0 && f.opt.SMTPCheck {
+			smtp = f.net.SMTP(netCtx, hosts, a.String())
+		}
+		<-ageDone
+	}
+
+	r.MXRecords = hosts
+	r.MXExists = len(hosts) > 0
+	r.SMTPValid = smtp.Valid
+	r.CatchAll = smtp.CatchAll
+	if dated {
+		days := max(0, int(time.Since(created)/(24*time.Hour)))
+		r.DomainAgeDays = &days
+		r.NewDomain = days < f.opt.NewDomainDays
+	}
+
+	score := known
+	for _, c := range []struct {
+		on  bool
+		key string
+	}{
+		{r.MXExists, "mx_exists"},
+		{r.SMTPValid, "smtp_valid"},
+		{r.NewDomain, "new_domain"},
 	} {
 		if c.on {
 			score += w[c.key]
@@ -171,6 +226,18 @@ func (f *Filter) Check(ctx context.Context, a email.Address) Result {
 	if r.Score >= f.opt.AcceptScore {
 		r.Verdict = Accepted
 	}
-	f.log.Debug("checked", "domain", d, "score", r.Score, "verdict", r.Verdict)
+	f.log.Debug("checked", "domain", d, "score", r.Score, "verdict", r.Verdict, "skipped", r.Skipped)
 	return r
+}
+
+// networkChecks lists the network checks this filter runs.
+func (f *Filter) networkChecks() []string {
+	out := []string{"mx"}
+	if f.opt.SMTPCheck {
+		out = append(out, "smtp")
+	}
+	if f.opt.AgeCheck {
+		out = append(out, "domain_age")
+	}
+	return out
 }
