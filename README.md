@@ -22,6 +22,19 @@ It runs as one container with no database. Lists are plain text files, settings 
 
 **[Try the live demo](https://stefanpejcic.github.io/EmailFilter/)**: the same Go code compiled to WebAssembly, running in your browser. The address never leaves the page; only the domain is looked up.
 
+![EmailFilter checking john.smith@gmail.com: accepted with a score of 70, with every check that made the score](assets/screenshots/demo-light.png)
+
+<table>
+  <tr>
+    <td><img src="assets/screenshots/demo-dark.png" alt="A disposable address rejected in the dark theme, with the checks that were not needed skipped"></td>
+    <td><img src="assets/screenshots/bulk.png" alt="A list of eight addresses checked at once, with counts, verdicts, reasons and CSV downloads"></td>
+  </tr>
+  <tr>
+    <td align="center">Dark theme: a disposable address</td>
+    <td align="center"><a href="https://stefanpejcic.github.io/EmailFilter/bulk/">Bulk check</a> of a whole list</td>
+  </tr>
+</table>
+
 ## Contents
 
 - [Privacy](#privacy)
@@ -50,6 +63,8 @@ Email verification services see every address you send them. EmailFilter does th
 
 ## Features
 
+![The nine checks EmailFilter runs, each shown as a card: disposable domains, mail servers, the mailbox, catch-all servers, domain age, syntax, gibberish and spam words, your own lists and reputation](assets/screenshots/features.png)
+
 **Checks**
 - Syntax check, including internationalized domains (`ime@pošta.rs`) and Unicode local parts
 - Disposable email detection against over 100,000 domains, subdomains included
@@ -72,6 +87,7 @@ Email verification services see every address you send them. EmailFilter does th
 - Caching of MX, SMTP and domain age results
 - Built-in Postfix policy service for Postfix and Proxmox Mail Gateway
 - Health check endpoint and Docker `HEALTHCHECK`
+- A [browser demo](https://stefanpejcic.github.io/EmailFilter/) and a [bulk check](https://stefanpejcic.github.io/EmailFilter/bulk/) of up to 1,000 addresses, running the same code compiled to WebAssembly
 
 ## Benchmarks
 
@@ -351,7 +367,7 @@ SITE_URL=http://localhost:8080/ ./scripts/build-site.sh
 python3 -m http.server -d _site 8080
 ```
 
-The 1200×630 social previews in `site/og` are drawn from a built site with `node scripts/og.cjs _site` (needs Playwright); run it again after adding or renaming pages and commit the images.
+The 1200×630 social previews in `site/og` are drawn from a built site with `node scripts/og.cjs _site`, and the README screenshots in `assets/screenshots` with `SITE=http://localhost:8080 node scripts/screenshots.cjs` while the site is served (both need Playwright). Run them again after changing the pages and commit the images.
 
 EmailFilter follows [semantic versioning](https://semver.org). `VERSION` holds the next release.
 
