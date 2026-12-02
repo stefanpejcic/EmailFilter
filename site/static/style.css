@@ -207,7 +207,7 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; }
 .points.minus { color: var(--bad); }
 
 .result-foot { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem 1.4rem; background: var(--bg-alt); border-top: 1px solid var(--border); }
-.result-foot pre { flex-basis: 100%; margin: .5rem 0 0; max-height: 22rem; }
+.result-json { margin: 0; border: 0; border-radius: 0; overflow: auto; }
 
 /* sections */
 .section { padding: 4rem 0; }
@@ -680,6 +680,36 @@ ol.steps strong { color: var(--text); }
 .rr.ok .rr-icon { background: var(--ok-soft); color: var(--ok); }
 .rr.bad .rr-icon { background: var(--bad-soft); color: var(--bad); }
 @media (max-width: 860px) { .howto { grid-template-columns: 1fr; } }
+/* the percentage is a counter, so it can count up while the bar fills */
+@property --pct { syntax: '<integer>'; inherits: false; initial-value: 86; }
+.progress-pct { counter-reset: pct var(--pct); }
+.progress-pct::after { content: counter(pct) '%'; }
+/* hovering the section plays the three steps in turn: the file drops in, the list is checked, the result comes out */
+@media (prefers-reduced-motion: no-preference) {
+  .steps-section:hover .file-chip { animation: howto-drop .55s cubic-bezier(.3, 1.4, .5, 1) both; }
+  .steps-section:hover .chip-x { animation: howto-fade .3s .45s both; }
+  .steps-section:hover .progress-bar span { animation: howto-fill 1.3s .5s ease-out both; }
+  .steps-section:hover .progress-pct { animation: howto-count 1.3s .5s ease-out both; }
+  .steps-section:hover .progress-tags span { animation: howto-tag 1.3s both; }
+  .steps-section:hover .progress-tags span:nth-child(1) { animation-delay: .6s; }
+  .steps-section:hover .progress-tags span:nth-child(2) { animation-delay: .8s; }
+  .steps-section:hover .progress-tags span:nth-child(3) { animation-delay: 1s; }
+  .steps-section:hover .progress-tags span:nth-child(4) { animation-delay: 1.2s; }
+  .steps-section:hover .progress-tags span:nth-child(5) { animation-delay: 1.4s; }
+  .steps-section:hover .rr { animation: howto-slide .45s cubic-bezier(.2, .8, .3, 1) both; }
+  .steps-section:hover .rr.ok { animation-delay: 1.75s; }
+  .steps-section:hover .rr.bad { animation-delay: 1.9s; }
+  .steps-section:hover .rr-icon { animation: howto-pop .35s cubic-bezier(.3, 1.6, .5, 1) both; }
+  .steps-section:hover .rr.ok .rr-icon { animation-delay: 2s; }
+  .steps-section:hover .rr.bad .rr-icon { animation-delay: 2.15s; }
+}
+@keyframes howto-drop { from { opacity: 0; transform: translateY(-1.25rem) rotate(-4deg) scale(.96); } }
+@keyframes howto-fade { from { opacity: 0; } }
+@keyframes howto-fill { from { inline-size: 0; } }
+@keyframes howto-count { from { --pct: 0; } }
+@keyframes howto-tag { 0%, 100% { border-color: var(--border); color: var(--muted); } 15%, 60% { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); } }
+@keyframes howto-slide { from { opacity: 0; transform: translateX(-1rem); } }
+@keyframes howto-pop { from { transform: scale(0); } }
 
 /* bulk check page */
 .bulk-drop { position: relative; }

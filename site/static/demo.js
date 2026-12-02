@@ -122,7 +122,12 @@
   async function render(r) {
     const w = await ef.scores();
     const marks = { good: '✓', bad: '✕', off: '–' };
-    const json = el('pre', { hidden: '' }, el('code', {}, JSON.stringify(r, null, 2)));
+    const json = el('pre', { class: 'result-json', hidden: '' }, el('code', {}, JSON.stringify(r, null, 2)));
+    const list = el('ul', { class: 'checks' }, rows(r, w).map((row) =>
+      el('li', {},
+        el('span', { class: `mark ${row.state}`, 'aria-hidden': 'true' }, marks[row.state]),
+        el('div', {}, el('div', { class: 'check-name' }, row.name), el('div', { class: 'check-detail' }, row.detail)),
+        pointsCell(row.points))));
     const score = el('div', { class: 'score', role: 'img', 'aria-label': `Score ${r.score} of 100` }, el('span', {}, r.score));
     score.style.setProperty('--p', r.score);
     score.style.setProperty('--c', r.verdict === 'accepted' ? 'var(--ok)' : 'var(--bad)');
@@ -134,21 +139,21 @@
           el('div', { class: 'addr' }, r.email),
           el('span', { class: `verdict ${r.verdict}` }, r.verdict),
           el('div', { class: 'check-detail' }, `Base score ${w.base}, accepted from 60`))),
-      el('ul', { class: 'checks' }, rows(r, w).map((row) =>
-        el('li', {},
-          el('span', { class: `mark ${row.state}`, 'aria-hidden': 'true' }, marks[row.state]),
-          el('div', {}, el('div', { class: 'check-name' }, row.name), el('div', { class: 'check-detail' }, row.detail)),
-          pointsCell(row.points)))),
+      list,
+      json,
       el('div', { class: 'result-foot' },
         el('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: (e) => {
+          // the API response takes the place of the list of checks, under the score,
+          // at the same height, so the buttons below stay where they are
+          if (json.hidden) json.style.blockSize = `${list.offsetHeight}px`;
           json.hidden = !json.hidden;
+          list.hidden = !json.hidden;
           e.currentTarget.textContent = json.hidden ? 'Show API response' : 'Hide API response';
         } }, 'Show API response'),
         el('button', { type: 'button', class: 'btn btn-ghost btn-small', onclick: async () => {
           await ef.reportSpam(r.email);
           check(r.email);
-        } }, 'Report as spam'),
-        json));
+        } }, 'Report as spam')));
     result.hidden = false;
   }
 
