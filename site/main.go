@@ -164,9 +164,11 @@ func (s *site) loadVars() error {
 		return err
 	}
 	disposable := countLines(filepath.Join(s.repo, "lists", "disposable_domains.txt"))
-	stars := "GitHub"
+	stars, starsBadge, starsLabel := "GitHub", "", ""
 	if n, ok := githubStars(); ok {
 		stars = "★ " + thousands(n)
+		starsBadge = `<span class="stars">` + thousands(n) + `</span>`
+		starsLabel = ", " + thousands(n) + " stars"
 	}
 	s.vars = map[string]string{
 		"version":          version,
@@ -180,6 +182,8 @@ func (s *site) loadVars() error {
 		"base":             s.base,
 		"github":           github,
 		"stars":            stars,
+		"stars-badge":      starsBadge,
+		"stars-label":      starsLabel,
 	}
 	cta := regexp.MustCompile(`(?m)^<!--.*-->\n`).ReplaceAllString(s.read("cta.html"), "")
 	s.layout = strings.Replace(s.read("layout.html"), "{{cta}}", cta, 1)

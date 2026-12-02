@@ -325,6 +325,8 @@ details p { color: var(--muted); margin: .6rem 0 0; }
 @media (prefers-reduced-motion: reduce) { .nav a::after { transition: none; } }
 .top-end { display: flex; align-items: center; gap: .5rem; }
 .gh svg { inline-size: 1.1rem; block-size: 1.1rem; fill: currentColor; }
+.stars { font-variant-numeric: tabular-nums; }
+.stars::before { content: '★ '; color: var(--muted); }
 .btn-icon { inline-size: 2.5rem; padding: 0; }
 .icon { inline-size: 1rem; block-size: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .menu-btn { display: none; }
