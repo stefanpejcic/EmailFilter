@@ -219,7 +219,7 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
 
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-.features article { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
+.features > * { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
 .features h3 { margin: 0 0 .35rem; }
 .features p { margin: 0; color: var(--muted); }
 
@@ -711,16 +711,16 @@ ol.steps strong { color: var(--text); }
 .b-sub { color: var(--muted); font-size: 1.1rem; margin: 0 0 3rem; }
 .b-mark { --c: #00add8; background: linear-gradient(var(--c), var(--c)) 0 100% / 100% .12em no-repeat; padding-bottom: .04em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .b-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-.b-card { --c: #00add8; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
-a.b-card { color: inherit; text-decoration: none; }
-.b-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgb(0 0 0 / .08); }
-.b-card:nth-child(5n + 2) { --c: #34d399; }
-.b-card:nth-child(5n + 3) { --c: #a78bfa; }
-.b-card:nth-child(5n + 4) { --c: #f97316; }
-.b-card:nth-child(5n + 5) { --c: #facc15; }
+.b-card, a.fcard, a.feature { --c: #00add8; position: relative; overflow: hidden; color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.b-card { display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+:is(.b-card, a.fcard, a.feature):hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgb(0 0 0 / .08); }
+:is(.b-card, a.fcard, a.feature):nth-child(5n + 2) { --c: #34d399; }
+:is(.b-card, a.fcard, a.feature):nth-child(5n + 3) { --c: #a78bfa; }
+:is(.b-card, a.fcard, a.feature):nth-child(5n + 4) { --c: #f97316; }
+:is(.b-card, a.fcard, a.feature):nth-child(5n + 5) { --c: #facc15; }
 /* on hover a card gets a line in one of the colours of the band above the header, like the menu */
-.b-card::after { content: ''; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 3px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
-.b-card:hover::after { transform: scaleX(1); }
+:is(.b-card, a.fcard, a.feature)::after { content: ''; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 3px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+:is(.b-card, a.fcard, a.feature):hover::after { transform: scaleX(1); }
 .b-card h3 { font-size: 1.15rem; margin: 0; }
 .b-card p { margin: 0; color: var(--muted); }
 .b-ui { display: grid; gap: .5rem; min-block-size: 9.5rem; align-content: center; padding: 1rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--bg); font-size: .85rem; }
@@ -744,7 +744,7 @@ a.b-card { color: inherit; text-decoration: none; }
 .b-meter span { display: block; block-size: 100%; background: var(--bad); border-radius: inherit; }
 @media (max-width: 1000px) { .b-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .b-cards { grid-template-columns: 1fr; } .b-section { padding-block: 4rem; } }
-@media (prefers-reduced-motion: reduce) { .b-card, .b-card::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { :is(.b-card, a.fcard, a.feature), :is(.b-card, a.fcard, a.feature)::after { transition: none; } }
 
 /* the list box keeps its height while the lists load, so nothing below it jumps */
 .list-items { min-block-size: 6rem; }

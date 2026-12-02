@@ -11,7 +11,7 @@
         <h2>Customizable email intelligence</h2>
         <p class="section-lede">The data you need to decide about an address, in one JSON answer. Each check adds or takes away points; the weights are yours to change.</p>
         <div class="fcards">
-          <article class="fcard s3">
+          <a class="fcard s3" href="/docs/lists/#disposable-domains">
             <div class="fviz" aria-hidden="true">
               <div class="fviz-box">
                 <span class="fviz-label">Email</span>
@@ -22,10 +22,10 @@
             </div>
             <div class="fcard-text">
               <h3>Disposable email detection</h3>
-              <p>The domain is matched against {{disposable-count}} temporary and throwaway email domains, updated every day. Parent domains count too, so an entry for <code>mailinator.com</code> also catches <code>eu.mailinator.com</code>. <a href="/disposable-email-domains/">Browse the list</a>.</p>
+              <p>The domain is matched against {{disposable-count}} temporary and throwaway email domains, updated every day. Parent domains count too, so an entry for <code>mailinator.com</code> also catches <code>eu.mailinator.com</code>.</p>
             </div>
-          </article>
-          <article class="fcard s3">
+          </a>
+          <a class="fcard s3" href="/docs/checks/#mail-servers">
             <div class="fviz" aria-hidden="true">
               <div class="fviz-box">
                 <span class="fviz-label">Email</span>
@@ -38,8 +38,8 @@
               <h3>MX records validation</h3>
               <p>A domain without mail servers cannot receive email. EmailFilter looks up the MX records in priority order and understands the null MX record (RFC 7505) that domains use to say they take no mail.</p>
             </div>
-          </article>
-          <article class="fcard s2">
+          </a>
+          <a class="fcard s2" href="/docs/checks/#smtp-mailbox-check">
             <div class="fviz" aria-hidden="true">
               <div class="fviz-box">
                 <span class="fviz-label">Email</span>
@@ -52,8 +52,8 @@
               <h3>Mailbox check over SMTP</h3>
               <p>Asks the domain's mail server whether it would accept mail for the address, then disconnects before any message is sent. A block of our own IP is not mistaken for a missing mailbox.</p>
             </div>
-          </article>
-          <article class="fcard s2">
+          </a>
+          <a class="fcard s2" href="/docs/checks/#smtp-mailbox-check">
             <div class="fviz" aria-hidden="true">
               <div class="fviz-box">
                 <span class="fviz-label">Email</span>
@@ -66,8 +66,8 @@
               <h3>Catch-all detection</h3>
               <p>Some servers accept every address. EmailFilter also asks about a random mailbox; if that is accepted too, the answer proves nothing and no points are given.</p>
             </div>
-          </article>
-          <article class="fcard s2">
+          </a>
+          <a class="fcard s2" href="/docs/checks/#domain-age">
             <div class="fviz" aria-hidden="true">
               <div class="fviz-box">
                 <span class="fviz-label">Email</span>
@@ -80,8 +80,8 @@
               <h3>Domain age</h3>
               <p>Domains registered a few days ago are a common sign of abuse. The date comes from RDAP, with WHOIS as a fallback. An unknown date is never held against the address.</p>
             </div>
-          </article>
-          <article class="fcard s2">
+          </a>
+          <a class="fcard s2" href="/docs/checks/#syntax">
             <div class="fviz" aria-hidden="true">
               <div class="fviz-box">
                 <span class="fviz-label">Email</span>
@@ -94,8 +94,8 @@
               <h3>Syntax validation</h3>
               <p>Parsed the way mail servers read addresses, with internationalized domains such as <code>ime@pošta.rs</code> supported. IP addresses and special-use names like <code>localhost</code> are refused.</p>
             </div>
-          </article>
-          <article class="fcard s2">
+          </a>
+          <a class="fcard s2" href="/docs/checks/#gibberish">
             <div class="fviz" aria-hidden="true">
               <div class="fviz-box">
                 <span class="fviz-label">Email</span>
@@ -108,8 +108,8 @@
               <h3>Gibberish detection</h3>
               <p>Local parts with five or more consonants in a row, typed by smashing the keyboard, are flagged. Real names rarely have that many.</p>
             </div>
-          </article>
-          <article class="fcard s2">
+          </a>
+          <a class="fcard s2" href="/docs/lists/#spam-keywords">
             <div class="fviz" aria-hidden="true">
               <div class="fviz-box">
                 <span class="fviz-label">Email</span>
@@ -122,8 +122,8 @@
               <h3>Spam keywords check</h3>
               <p>Validate addresses against your own spam keyword list. Words like <code>lottery</code> or <code>winner</code> anywhere before the @ lower the score.</p>
             </div>
-          </article>
-          <article class="fcard s2">
+          </a>
+          <a class="fcard s2" href="/docs/lists/#whitelist-and-blacklist">
             <div class="fviz" aria-hidden="true">
               <div class="fviz-box">
                 <span class="fviz-label">Email</span>
@@ -136,8 +136,8 @@
               <h3>Custom whitelist</h3>
               <p>Trust whole domains, subdomains included. Changes through the API are saved to a text file and apply to the next check, without a restart.</p>
             </div>
-          </article>
-          <article class="fcard s2">
+          </a>
+          <a class="fcard s2" href="/docs/lists/#whitelist-and-blacklist">
             <div class="fviz" aria-hidden="true">
               <div class="fviz-box">
                 <span class="fviz-label">Email</span>
@@ -150,8 +150,8 @@
               <h3>Custom blacklist</h3>
               <p>Block whole domains you never want to see again. A domain cannot be on both lists, so a mistake is easy to spot.</p>
             </div>
-          </article>
-          <article class="fcard s2">
+          </a>
+          <a class="fcard s2" href="/docs/checks/#reputation">
             <div class="fviz" aria-hidden="true">
               <div class="fviz-box">
                 <span class="fviz-label">Email</span>
@@ -164,9 +164,9 @@
               <h3>Spam reports</h3>
               <p>Your applications report spam with one API call. A domain's share of reports per check lowers its score, so abuse others reported reaches you too.</p>
             </div>
-          </article>
+          </a>
         </div>
-        <p><a class="btn btn-ghost" href="/docs/scoring/">How the score is calculated</a></p>
+        <p class="end-actions"><a class="btn btn-ghost" href="/docs/scoring/">How the score is calculated</a> <a class="btn btn-ghost" href="/disposable-email-domains/">Browse the disposable list</a></p>
       </div>
     </section>
 
@@ -174,12 +174,12 @@
       <div class="wrap">
         <h2>Built to run on your own server</h2>
         <div class="features">
-          <article><h3>One small container</h3><p>A single Go binary in a distroless image, about 5 MB to download, running as a non-root user. Images for amd64 and arm64, signed with cosign.</p></article>
-          <article><h3>No database</h3><p>Lists are text files you can edit or keep in git. Reputation is a JSON file saved every 30 seconds and on shutdown.</p></article>
-          <article><h3>Changes apply at once</h3><p>Whitelist, blacklist and weights change through the API without a restart. List files changed on disk are reloaded within a minute.</p></article>
-          <article><h3>Safe by default</h3><p>API key, per-IP rate limiting, trusted proxies, and outgoing connections that refuse private and internal addresses.</p></article>
-          <article><h3>Mail server ready</h3><p>A built-in Postfix policy service rejects bad senders in Postfix and Proxmox Mail Gateway; a small script does the same for Exim.</p></article>
-          <article><h3>Private</h3><p>No third-party API, no telemetry. Addresses are not saved or logged at the default log level.</p></article>
+          <a class="feature" href="/docs/installation/"><h3>One small container</h3><p>A single Go binary in a distroless image, about 5 MB to download, running as a non-root user. Images for amd64 and arm64, signed with cosign.</p></a>
+          <a class="feature" href="/docs/lists/"><h3>No database</h3><p>Lists are text files you can edit or keep in git. Reputation is a JSON file saved every 30 seconds and on shutdown.</p></a>
+          <a class="feature" href="/docs/lists/#editing-the-files-directly"><h3>Changes apply at once</h3><p>Whitelist, blacklist and weights change through the API without a restart. List files changed on disk are reloaded within a minute.</p></a>
+          <a class="feature" href="/docs/security/"><h3>Safe by default</h3><p>API key, per-IP rate limiting, trusted proxies, and outgoing connections that refuse private and internal addresses.</p></a>
+          <a class="feature" href="/docs/postfix/"><h3>Mail server ready</h3><p>A built-in Postfix policy service rejects bad senders in Postfix and Proxmox Mail Gateway; a small script does the same for Exim.</p></a>
+          <a class="feature" href="/docs/configuration/"><h3>Private</h3><p>No third-party API, no telemetry. Addresses are not saved or logged at the default log level.</p></a>
         </div>
       </div>
     </section>
