@@ -798,13 +798,14 @@ func (s *site) domainListPage(l domainList, all []domainList, domains, chunk []s
 <div class="section"><div class="wrap">
 <div class="domain-tools">
 <form class="domain-search" data-domain-search data-list="/lists/%s_domains.txt" role="search">
+<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m13.5 13.5-3.3-3.3"/></svg>
 <label class="sr-only" for="domain-q">Check a domain</label>
-<input id="domain-q" type="search" placeholder="Is it on this list? Type a domain, like mailinator.com" spellcheck="false" autocomplete="off">
-<button class="btn" type="submit">Check</button>
+<input id="domain-q" type="search" placeholder="Check a domain, like mailinator.com" spellcheck="false" autocomplete="off">
+<button class="btn btn-small" type="submit">Check</button>
 </form>
 <p class="domain-answer" aria-live="polite" hidden></p>
+<p class="domain-meta">%s domains, showing %s to %s · <a href="/lists/%s_domains.txt" download>Download the list</a> · <a href="%s">Source</a></p>
 </div>
-<p class="muted">%s domains, showing %s to %s. <a href="/lists/%s_domains.txt" download>Download the list</a> · <a href="%s">Source</a></p>
 <ul class="domain-grid">`, html.EscapeString(l.title), html.EscapeString(l.lede), tabs.String(), l.name,
 		thousands(len(domains)), thousands(first), thousands(first+len(chunk)-1), l.name, l.source)
 	for _, d := range chunk {

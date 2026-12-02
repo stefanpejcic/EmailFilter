@@ -431,12 +431,18 @@ tbody tr:last-child td { border-bottom: 0; }
 .tabs { display: inline-flex; gap: .25rem; padding: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-alt); margin-bottom: 1.25rem; }
 .tabs a { padding: .35rem 1rem; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: .92rem; }
 .tabs a[aria-current="page"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
-.domain-search { display: flex; gap: .6rem; max-width: 40rem; }
-.domain-search input { flex: 1; min-width: 0; min-height: 3rem; padding: 0 1rem; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
-.domain-answer { margin: .75rem 0 0; font-weight: 600; }
+.domain-tools { display: grid; gap: .6rem; margin: 1.25rem 0 1.75rem; }
+/* one rounded field: a search icon, the input and a small Check button inside it */
+.domain-search { display: flex; align-items: center; gap: .5rem; padding: .35rem .35rem .35rem 1.1rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / .06); transition: border-color .15s ease, box-shadow .15s ease; }
+.domain-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.domain-search .icon { inline-size: 1.15rem; block-size: 1.15rem; color: var(--muted); }
+.domain-search input { flex: 1; min-width: 0; min-height: 2.75rem; padding: 0; font: inherit; font-size: 1.05rem; color: var(--text); background: transparent; border: 0; outline: 0; }
+.domain-search input::-webkit-search-cancel-button { cursor: pointer; }
+.domain-search .btn { border-radius: 999px; min-height: 2.6rem; padding-inline: 1.4rem; }
+.domain-answer { margin: 0 0 0 1.1rem; font-weight: 600; }
 .domain-answer.yes { color: var(--bad); }
 .domain-answer.no { color: var(--ok); }
-.domain-tools { margin-bottom: 1rem; }
+.domain-meta { margin: 0 0 0 1.1rem; color: var(--muted); font-size: .94rem; }
 .domain-grid { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .1rem 1.5rem; font-size: .92rem; }
 .domain-grid li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: .2rem 0; border-bottom: 1px solid var(--border); }
 .domain-grid a { color: var(--text); text-decoration: none; }
