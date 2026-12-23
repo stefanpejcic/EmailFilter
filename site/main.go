@@ -8,7 +8,7 @@
 //	go run . -out ../_site -repo ..
 //
 // SITE_URL is the address the site is served from, with the path it lives
-// under, for example https://stefanpejcic.github.io/EmailFilter/.
+// under, for example https://emailfilter.pejcic.rs/ or https://example.com/emailfilter/.
 package main
 
 import (
@@ -73,7 +73,7 @@ func main() {
 
 func build(src, repo, out, siteURL string) error {
 	if siteURL == "" {
-		siteURL = "https://stefanpejcic.github.io/EmailFilter/"
+		siteURL = "https://emailfilter.pejcic.rs/"
 	}
 	u, err := url.Parse(siteURL)
 	if err != nil || u.Scheme == "" || u.Host == "" {

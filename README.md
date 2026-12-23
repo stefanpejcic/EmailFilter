@@ -20,7 +20,7 @@ Use it to keep fake and throwaway addresses out of sign-up forms, to clean a mai
 
 It runs as one container with no database. Lists are plain text files, settings are environment variables, and over 100,000 disposable email domains are included and updated daily.
 
-**[Try the live demo](https://stefanpejcic.github.io/EmailFilter/)**: the same Go code compiled to WebAssembly, running in your browser. The address never leaves the page; only the domain is looked up.
+**[Try the live demo](https://emailfilter.pejcic.rs/)**: the same Go code compiled to WebAssembly, running in your browser. The address never leaves the page; only the domain is looked up.
 
 ![EmailFilter checking john.smith@gmail.com: accepted with a score of 70, with every check that made the score](assets/screenshots/demo-light.png)
 
@@ -31,7 +31,7 @@ It runs as one container with no database. Lists are plain text files, settings 
   </tr>
   <tr>
     <td align="center">Dark theme: a disposable address</td>
-    <td align="center"><a href="https://stefanpejcic.github.io/EmailFilter/bulk/">Bulk check</a> of a whole list</td>
+    <td align="center"><a href="https://emailfilter.pejcic.rs/bulk/">Bulk check</a> of a whole list</td>
   </tr>
 </table>
 
@@ -87,7 +87,7 @@ Email verification services see every address you send them. EmailFilter does th
 - Caching of MX, SMTP and domain age results
 - Built-in Postfix policy service for Postfix and Proxmox Mail Gateway
 - Health check endpoint and Docker `HEALTHCHECK`
-- A [browser demo](https://stefanpejcic.github.io/EmailFilter/) and a [bulk check](https://stefanpejcic.github.io/EmailFilter/bulk/) of up to 1,000 addresses, running the same code compiled to WebAssembly
+- A [browser demo](https://emailfilter.pejcic.rs/) and a [bulk check](https://emailfilter.pejcic.rs/bulk/) of up to 1,000 addresses, running the same code compiled to WebAssembly
 
 ## Benchmarks
 

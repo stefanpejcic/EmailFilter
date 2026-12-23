@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # Builds the website, the documentation and the browser demo into _site, or
 # the folder given. SITE_URL is the address it is served from, with the path
-# it lives under, for canonical links (default: the GitHub Pages address).
+# it lives under, for canonical links (default: https://emailfilter.pejcic.rs/).
 #
 #   ./scripts/build-site.sh [outDir]
 #   SITE_URL=http://localhost:8080/ ./scripts/build-site.sh && python3 -m http.server -d _site 8080

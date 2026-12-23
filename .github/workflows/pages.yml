@@ -40,7 +40,7 @@ jobs:
           go-version-file: go.mod
       - run: ./scripts/build-site.sh _site
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://stefanpejcic.github.io/EmailFilter/' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://emailfilter.pejcic.rs/' }}
           # read the star count for the download page without the anonymous rate limit
           GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v5
